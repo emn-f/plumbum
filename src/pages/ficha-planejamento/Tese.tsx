@@ -1,51 +1,38 @@
-import React, { useState } from "react";
+import React from 'react';
+import { Alert, Stack, TextField, Typography } from '@mui/material';
+import { useFichaPlanejamento } from '../../shared/contexts/FichaPlanejamentoContext';
+import { WizardLayout } from './WizardLayout';
 
-import { Navbar } from "../../shared/components/Navbar";
-import { Rodape } from "../../shared/components/Rodape";
+export const Tese: React.FC = () => {
+  const { ficha, updateFicha } = useFichaPlanejamento();
+  const charCount = ficha.fp_tese.trim().length;
 
-type Props = {};
+  return (
+    <WizardLayout
+      stepKey="tese"
+      title="5. Construção da Tese"
+      subtitle="Defina a ideia central que será defendida ao longo do seu texto."
+    >
+      <Stack spacing={2}>
+        <Alert severity={charCount >= 15 ? 'success' : 'info'}>
+          {charCount >= 15
+            ? `Tese com ${charCount} caracteres (requisito mínimo atendido).`
+            : `Escreva pelo menos 15 caracteres (${charCount}/15).`}
+        </Alert>
 
-interface ITese {
-    children?: React.ReactNode;
-}
-
-export const Tese: React.FC<ITese> = ({ children }) => {
-    return (
-        <html className="bgdBodyFP">
-            <head>
-                <meta name="viewport" content="width=device-width, initial-scale=1" />
-                <link href="css/bootstrap.min.css" rel="stylesheet" />
-            </head>
-
-            <header>
-                <Navbar />
-            </header>
-
-            <body>
-                <div className="container bgdMargemTese">
-                    <div className="container bgdDivAssunto">
-                        <div style={{ margin: '1.25em 3em 1em 3em' }}>
-                            <br />
-                            <div className="container bgdTituloAssunto pointer">
-                                <label className="pointer" htmlFor="campoAssunto">Qual a sua tese?</label>
-                            </div>
-                        </div>
-
-                        <div className="container">
-                            <textarea className="txtareaTese" id="campoTese" name="campoTese"
-                                placeholder="Construa uma afirmação clara e objetiva que sintetize sua principal conclusão sobre o tema, ou seja, que revele seu ponto de vista.  Ex.: O acesso precário das populações carentes à saúde pública é produto das desigualdades sociais.">
-                            </textarea>                        </div>
-                        <div style={{ margin: '1em' }}>
-                            <a href="./tese/argumentos"><button className="btnTese">Próximo</button></a>
-                        </div>
-                    </div>
-                </div>
-            </body>
-
-            <footer>
-                <Rodape />
-            </footer>
-        </html>
-
-    )
-}
+        <Typography variant="subtitle2" fontWeight={700}>
+          Sua tese *
+        </Typography>
+        <TextField
+          fullWidth
+          multiline
+          minRows={4}
+          label="Tese"
+          placeholder="Ex.: A persistência do problema decorre tanto da omissão estatal quanto da falta de conscientização social..."
+          value={ficha.fp_tese}
+          onChange={(e) => updateFicha({ fp_tese: e.target.value })}
+        />
+      </Stack>
+    </WizardLayout>
+  );
+};

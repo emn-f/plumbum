@@ -1,50 +1,55 @@
-import React, { useState } from "react";
+import React from 'react';
+import {
+  FormControlLabel,
+  Paper,
+  Stack,
+  Switch,
+  TextField,
+  Typography,
+} from '@mui/material';
+import { useFichaPlanejamento } from '../../shared/contexts/FichaPlanejamentoContext';
+import { WizardLayout } from './WizardLayout';
 
-import { Navbar } from "../../shared/components/Navbar";
-import { Rodape } from "../../shared/components/Rodape";
+export const ListaIdeias: React.FC = () => {
+  const { ficha, updateFicha } = useFichaPlanejamento();
 
-type Props = {};
+  return (
+    <WizardLayout
+      stepKey="lista-ideias"
+      title="7. Lista de Ideias e Repertórios"
+      subtitle="Anote citações, dados, filmes, obras literárias, leis ou exemplos que podem enriquecer seu texto."
+    >
+      <Stack spacing={2.5}>
+        <TextField
+          fullWidth
+          multiline
+          minRows={5}
+          label="Ideias soltas e repertório sociocultural"
+          placeholder="Ex.: Constituição Federal de 1988 (Art. 205), Zygmunt Bauman (modernidade líquida), dados do IBGE..."
+          value={ficha.fp_ideias_soltas}
+          onChange={(e) => updateFicha({ fp_ideias_soltas: e.target.value })}
+        />
 
-interface IListaIdeias {
-    children?: React.ReactNode;
-}
-
-export const ListaIdeias: React.FC<IListaIdeias> = ({ children }) => {
-    return (
-        <html className="bgdBodyFP">
-            <head>
-                <meta name="viewport" content="width=device-width, initial-scale=1" />
-                <link href="css/bootstrap.min.css" rel="stylesheet" />
-            </head>
-
-            <header>
-                <Navbar />
-            </header>
-
-            <body>
-                <div className="container bgdMargemLI">
-                    <div className="container bgdDivLI">
-                        <div style={{ margin: '1.25em 3em 1em 3em' }}>
-                            <br />
-                            <div className="container bgdTituloLI pointer">
-                                <label className="pointer" htmlFor="campoAssunto">Insira aqui ideias livres, dados e repertório sócio cultural que podem ser úteis:</label>
-                            </div>
-                        </div>
-
-                        <div className="container">
-                            <textarea className="txtareaTese" id="campoTese" name="campoTese"
-                                placeholder="Use sua imaginação :)">
-                            </textarea>                        </div>
-                        <div style={{ margin: '1em' }}>
-                            <a href="./lista-ideias/intervencao"><button className="btnLI">Próximo</button></a>
-                        </div>
-                    </div>
-                </div>
-            </body>
-
-            <footer>
-                <Rodape />
-            </footer>
-        </html>
-    )
-}
+        <Paper variant="outlined" sx={{ p: 2, borderRadius: 2 }}>
+          <FormControlLabel
+            control={
+              <Switch
+                checked={ficha.fp_flag_ideias_soltas === 'S'}
+                onChange={(e) =>
+                  updateFicha({
+                    fp_flag_ideias_soltas: e.target.checked ? 'S' : 'N',
+                  })
+                }
+              />
+            }
+            label={
+              <Typography variant="body2" fontWeight={600}>
+                Vou utilizar essas ideias e repertórios na produção do meu texto final
+              </Typography>
+            }
+          />
+        </Paper>
+      </Stack>
+    </WizardLayout>
+  );
+};
