@@ -1,21 +1,30 @@
-import '././shared/styles/style.css';
+import React from 'react';
+import './shared/styles/style.css';
 import './App.css';
 import { BrowserRouter } from 'react-router-dom';
 import { AppRoutes } from './routes';
 import { MenuLateral } from './shared/components/menu-lateral/Menu';
-import { AppThemeProvider, DrawerProvider } from './shared/contexts';
-import React from 'react';
+import {
+  AppThemeProvider,
+  AuthProvider,
+  DrawerProvider,
+  FichaPlanejamentoProvider,
+} from './shared/contexts';
 
 export const App = () => {
   return (
     <AppThemeProvider>
-      <DrawerProvider>
-        <BrowserRouter>
-          <MenuLateral>
-            <AppRoutes />
-          </MenuLateral>
-        </BrowserRouter>
-      </DrawerProvider>
+      <AuthProvider>
+        <FichaPlanejamentoProvider>
+          <DrawerProvider>
+            <BrowserRouter>
+              <MenuLateral>
+                <AppRoutes />
+              </MenuLateral>
+            </BrowserRouter>
+          </DrawerProvider>
+        </FichaPlanejamentoProvider>
+      </AuthProvider>
     </AppThemeProvider>
   );
 };

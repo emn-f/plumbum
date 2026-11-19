@@ -1,89 +1,396 @@
-import { Navbar } from "../shared/components/Navbar";
-import { Rodape } from "../shared/components/Rodape";
+import React, { useState } from 'react';
+import {
+  Alert,
+  Box,
+  Button,
+  Card,
+  CardContent,
+  Chip,
+  CircularProgress,
+  Container,
+  FormControl,
+  FormControlLabel,
+  FormHelperText,
+  FormLabel,
+  Grid,
+  InputAdornment,
+  Link,
+  Radio,
+  RadioGroup,
+  Stack,
+  TextField,
+  Typography,
+} from '@mui/material';
+import PersonIcon from '@mui/icons-material/Person';
+import EmailIcon from '@mui/icons-material/Email';
+import LockIcon from '@mui/icons-material/Lock';
+import PersonAddIcon from '@mui/icons-material/PersonAdd';
+import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
+import { Controller, useForm } from 'react-hook-form';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
+import { Navbar } from '../shared/components/Navbar';
+import { Rodape } from '../shared/components/Rodape';
+import { useAuthContext } from '../shared/contexts';
+import { UserTipo } from '../shared/types/models';
+import lapisImg from '../shared/components/imgs/lapis-1.jpg';
 
-import phEscritores from "../shared/components/placeholderEscritores";
+interface CadastroFormValues {
+  nome: string;
+  email: string;
+  senha: string;
+  confirmarSenha: string;
+  tipo: 'E' | 'P';
+}
 
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import axios from "axios";
-import './../shared/styles/style.css';
+export const Cadastro: React.FC = () => {
+  const navigate = useNavigate();
+  const { register: registerUser } = useAuthContext();
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
 
-type Props = {};
+  const {
+    control,
+    handleSubmit,
+    watch,
+    formState: { errors },
+  } = useForm<CadastroFormValues>({
+    defaultValues: {
+      nome: '',
+      email: '',
+      senha: '',
+      confirmarSenha: '',
+      tipo: 'E',
+    },
+  });
 
-interface ICadastro {
-    children?: React.ReactNode;
-};
+  const senhaAtual = watch('senha');
 
-export const Cadastro: React.FC<ICadastro> = ({ children }) => {
-    
-    const navigate = useNavigate();
-    const [inputs, setInputs] = useState({});
-    const handleChange = (e: React.FormEvent<HTMLInputElement>) => {
-        const name = e.currentTarget.name;
-        const value = e.currentTarget.value;
-        setInputs(values => ({ ...values, [name]: value }))
-    };
+  const onSubmit = async (values: CadastroFormValues) => {
+    setErrorMsg(null);
+    setSubmitting(true);
+    try {
+      const session = await registerUser({
+        nome: values.nome,
+        email: values.email,
+        senha: values.senha,
+        tipo: values.tipo as UserTipo,
+      });
+      navigate(session.user.user_tipo === 'P' ? '/login/prof' : '/new');
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error
+          ? err.message
+          : 'Não foi possível concluir o cadastro.'
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        console.log(inputs);
-        axios.post('http://localhost:80/plumbum-api/user/save', inputs).then(function (response) {
-            console.log(response.data);
-        });
-    };
-    return (
-        
-        <html>
-            <head>
-                <meta name="viewport" content="width=device-width, initial-scale=1" />
-                <link href="css/bootstrap.min.css" rel="stylesheet" />
-            </head>
+  return (
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#FBF9F5' }}>
+      <Navbar />
 
-            <header>
-                <Navbar />
-            </header>
-            <body>
-                <div className="bgdLogin">
-                    <br />
-                    <form onSubmit={handleSubmit}>
-                        <div className="formulario">
+      <Box sx={{ flex: 1, display: 'flex', alignItems: 'stretch' }}>
+        <Grid container sx={{ flex: 1 }}>
+          {/* Left Editorial Showcase (Desktop) */}
+          <Grid
+            item
+            md={6}
+            sx={{
+              display: { xs: 'none', md: 'flex' },
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              p: 6,
+              color: '#FBF9F5',
+              backgroundImage: `linear-gradient(160deg, rgba(63, 43, 18, 0.92) 0%, rgba(63, 43, 18, 0.8) 55%, rgba(75, 68, 45, 0.88) 100%), url(${lapisImg})`,
+              backgroundSize: 'cover',
+              backgroundPosition: 'center',
+              borderRight: '3px solid #FBC02D',
+            }}
+          >
+            <Box>
+              <Chip
+                label="IFBA • Grupo de Pesquisa Mosaico"
+                size="small"
+                sx={{
+                  bgcolor: 'rgba(251, 192, 45, 0.16)',
+                  color: '#FBC02D',
+                  border: '1px solid rgba(251, 192, 45, 0.35)',
+                  fontWeight: 700,
+                }}
+              />
+            </Box>
 
-                            <div className="cad_label"><label htmlFor="nome">Cadastre-se</label></div>
-                            <br />
-                            <label className="cad_campo" htmlFor="nome" style={{ margin: '0 0 0.5em 0.2em' }}>Nome:</label>
-                            <input className="cad_insert" type="text"  placeholder="Manuel Bandeira" size={35} id="nome" name="nome" onChange={handleChange} />
-                            <br />
-                            <br />
-                            <br />
-                            <br />
+            <Box maxWidth={480}>
+              <FormatQuoteIcon sx={{ fontSize: 44, color: '#FBC02D', mb: 1 }} />
+              <Typography
+                variant="h3"
+                sx={{
+                  fontFamily: '"Newsreader", Georgia, serif',
+                  fontWeight: 600,
+                  fontStyle: 'italic',
+                  lineHeight: 1.3,
+                  color: '#FBF9F5',
+                  mb: 2.5,
+                }}
+              >
+                “Todo bom texto começa em um caderno de ideias bem estruturado.”
+              </Typography>
+              <Typography variant="body1" sx={{ color: '#D5BDA7', lineHeight: 1.7 }}>
+                Crie sua conta gratuita como estudante ou professor(a) para organizar planos de texto, acompanhar correções em duas etapas e evoluir continuamente.
+              </Typography>
+            </Box>
 
-                            <label className="cad_campo" htmlFor="email" style={{ margin: '0 0 0.5em 0.2em' }}><strong>E-mail: </strong></label>
-                            <input className="cad_insert" type="email" size={35} id="email" name="email" onChange={handleChange} />
-                            <br />
-                            <br />
+            <Typography variant="caption" sx={{ color: '#D5BDA7' }}>
+              Plumbum · Plataforma Educacional Gratuita
+            </Typography>
+          </Grid>
 
-                            <label className="cad_campo" htmlFor="senha" style={{ margin: '0 0 0.5em 0.2em' }}><strong>Senha: </strong></label>
-                            <input className="cad_insert" type="password" size={35} id="senha" name="senha" onChange={handleChange} />
+          {/* Right Form Card */}
+          <Grid
+            item
+            xs={12}
+            md={6}
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              py: { xs: 4, md: 6 },
+              px: { xs: 2, sm: 4 },
+            }}
+          >
+            <Container maxWidth="sm" disableGutters>
+              <Card
+                elevation={0}
+                sx={{
+                  width: '100%',
+                  borderRadius: 3,
+                  bgcolor: '#FFFFFF',
+                  border: '1px solid #D5BDA7',
+                  boxShadow: '0 12px 32px rgba(63, 43, 18, 0.08)',
+                }}
+              >
+                <CardContent sx={{ p: { xs: 3, sm: 4 } }}>
+                  <Box textAlign="center" mb={3}>
+                    <Typography
+                      variant="h4"
+                      sx={{
+                        fontFamily: '"Newsreader", Georgia, serif',
+                        fontWeight: 700,
+                        color: '#3F2B12',
+                      }}
+                      gutterBottom
+                    >
+                      Criar Conta no Plumbum
+                    </Typography>
+                    <Typography variant="body2" color="#5C5248">
+                      Cadastre-se gratuitamente como estudante ou professor(a).
+                    </Typography>
+                  </Box>
 
+                  {errorMsg && (
+                    <Alert severity="error" sx={{ mb: 2.5 }}>
+                      {errorMsg}
+                    </Alert>
+                  )}
 
-                            <div className="cad_radio">
-                                <div className="cad_insertRadio">
-                                    <input className="cad_insertRadio" type="radio" id="tipo_estudante" name="tipo" value="1" onChange={handleChange} /><label htmlFor="tipo_estudante">Estudante</label>
-                                </div>
-                                <div className="cad_insertRadio">
-                                    <input className="cad_insertRadio" type="radio" id="tipo_professor" name="tipo" value="2" onChange={handleChange} /><label htmlFor="tipo_professor">Professor</label>
-                                </div>
-                            </div>
+                  <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate>
+                    <Stack spacing={2.25}>
+                      <Controller
+                        name="nome"
+                        control={control}
+                        rules={{
+                          required: 'Informe seu nome completo.',
+                          minLength: {
+                            value: 3,
+                            message: 'O nome deve ter pelo menos 3 caracteres.',
+                          },
+                        }}
+                        render={({ field }) => (
+                          <TextField
+                            {...field}
+                            label="Nome completo"
+                            fullWidth
+                            placeholder="Ex.: Manuel Bandeira"
+                            error={Boolean(errors.nome)}
+                            helperText={errors.nome?.message}
+                            InputProps={{
+                              startAdornment: (
+                                <InputAdornment position="start">
+                                  <PersonIcon fontSize="small" color="action" />
+                                </InputAdornment>
+                              ),
+                            }}
+                          />
+                        )}
+                      />
 
-                            <br />
-                            <a href="./new" target="_blank"><button className="btnCadastro" type="submit"  id="btn" >Cadastrar</button></a>
-                        </div>
-                    </form>
-                </div>
-            </body >
-            <footer>
-                <Rodape />
-            </footer>
-        </html>
-    );
+                      <Controller
+                        name="email"
+                        control={control}
+                        rules={{
+                          required: 'Informe seu e-mail.',
+                          pattern: {
+                            value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                            message: 'Informe um e-mail válido.',
+                          },
+                        }}
+                        render={({ field }) => (
+                          <TextField
+                            {...field}
+                            label="E-mail"
+                            type="email"
+                            fullWidth
+                            placeholder="seu.email@exemplo.com"
+                            error={Boolean(errors.email)}
+                            helperText={errors.email?.message}
+                            InputProps={{
+                              startAdornment: (
+                                <InputAdornment position="start">
+                                  <EmailIcon fontSize="small" color="action" />
+                                </InputAdornment>
+                              ),
+                            }}
+                          />
+                        )}
+                      />
+
+                      <Controller
+                        name="senha"
+                        control={control}
+                        rules={{
+                          required: 'Crie uma senha.',
+                          minLength: {
+                            value: 6,
+                            message: 'A senha deve ter pelo menos 6 caracteres.',
+                          },
+                        }}
+                        render={({ field }) => (
+                          <TextField
+                            {...field}
+                            label="Senha"
+                            type="password"
+                            fullWidth
+                            placeholder="Mínimo 6 caracteres"
+                            error={Boolean(errors.senha)}
+                            helperText={errors.senha?.message}
+                            InputProps={{
+                              startAdornment: (
+                                <InputAdornment position="start">
+                                  <LockIcon fontSize="small" color="action" />
+                                </InputAdornment>
+                              ),
+                            }}
+                          />
+                        )}
+                      />
+
+                      <Controller
+                        name="confirmarSenha"
+                        control={control}
+                        rules={{
+                          required: 'Confirme sua senha.',
+                          validate: (value) =>
+                            value === senhaAtual || 'As senhas não coincidem.',
+                        }}
+                        render={({ field }) => (
+                          <TextField
+                            {...field}
+                            label="Confirmar senha"
+                            type="password"
+                            fullWidth
+                            placeholder="Repita a senha"
+                            error={Boolean(errors.confirmarSenha)}
+                            helperText={errors.confirmarSenha?.message}
+                            InputProps={{
+                              startAdornment: (
+                                <InputAdornment position="start">
+                                  <LockIcon fontSize="small" color="action" />
+                                </InputAdornment>
+                              ),
+                            }}
+                          />
+                        )}
+                      />
+
+                      <Controller
+                        name="tipo"
+                        control={control}
+                        rules={{ required: 'Selecione um perfil.' }}
+                        render={({ field }) => (
+                          <FormControl error={Boolean(errors.tipo)}>
+                            <FormLabel sx={{ fontWeight: 600, fontSize: '0.9rem', color: '#3F2B12' }}>
+                              Perfil de acesso
+                            </FormLabel>
+                            <RadioGroup row {...field}>
+                              <FormControlLabel
+                                value="E"
+                                control={<Radio color="secondary" />}
+                                label="Estudante"
+                              />
+                              <FormControlLabel
+                                value="P"
+                                control={<Radio color="secondary" />}
+                                label="Professor(a)"
+                              />
+                            </RadioGroup>
+                            {errors.tipo && (
+                              <FormHelperText>{errors.tipo.message}</FormHelperText>
+                            )}
+                          </FormControl>
+                        )}
+                      />
+
+                      <Button
+                        type="submit"
+                        variant="contained"
+                        size="large"
+                        fullWidth
+                        disabled={submitting}
+                        startIcon={
+                          submitting ? (
+                            <CircularProgress size={18} color="inherit" />
+                          ) : (
+                            <PersonAddIcon />
+                          )
+                        }
+                        sx={{
+                          py: 1.3,
+                          fontWeight: 700,
+                          textTransform: 'none',
+                          bgcolor: '#FBC02D',
+                          color: '#231F1A',
+                          '&:hover': { bgcolor: '#D9A404' },
+                        }}
+                      >
+                        {submitting ? 'Cadastrando...' : 'Cadastrar'}
+                      </Button>
+                    </Stack>
+                  </Box>
+
+                  <Box textAlign="center" mt={3}>
+                    <Typography variant="body2" color="#5C5248">
+                      Já possui conta?{' '}
+                      <Link
+                        component={RouterLink}
+                        to="/login"
+                        fontWeight={700}
+                        underline="hover"
+                        color="#3F2B12"
+                      >
+                        Entrar agora
+                      </Link>
+                    </Typography>
+                  </Box>
+                </CardContent>
+              </Card>
+            </Container>
+          </Grid>
+        </Grid>
+      </Box>
+
+      <Rodape />
+    </Box>
+  );
 };
