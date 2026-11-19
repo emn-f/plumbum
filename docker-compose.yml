@@ -1,0 +1,66 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: plumbum-db
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-plumbum}
+      MYSQL_USER: ${DB_USER:-plumbum}
+      MYSQL_PASSWORD: ${DB_PASS:-plumbum_secret}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_secret}
+    ports:
+      - '3306:3306'
+    volumes:
+      - plumbum_mysql_data:/var/lib/mysql
+      - ./backend/sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost', '-u', 'root', '-p${DB_ROOT_PASSWORD:-root_secret}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    image: php:8.2-apache
+    container_name: plumbum-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-plumbum}
+      DB_USER: ${DB_USER:-plumbum}
+      DB_PASS: ${DB_PASS:-plumbum_secret}
+      JWT_SECRET: ${JWT_SECRET:-plumbum_dev_jwt_secret_change_in_production}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:5173}
+    ports:
+      - '8080:80'
+    volumes:
+      - ./backend/php:/var/www/html
+    command: >
+      bash -c "docker-php-ext-install pdo pdo_mysql &&
+               a2enmod rewrite &&
+               apache2-foreground"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-/plumbum-api}
+        VITE_USE_MOCK_API: ${VITE_USE_MOCK_API:-false}
+        VITE_GOOGLE_CLIENT_ID: ${VITE_GOOGLE_CLIENT_ID:-}
+        VITE_AI_API_URL: ${VITE_AI_API_URL:-}
+    container_name: plumbum-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - '3000:80'
+
+volumes:
+  plumbum_mysql_data:

@@ -1,4 +1,9 @@
 node_modules
+dist
+test-results
+playwright-report
+.env
+.env.local
 notas.md
 src/App.test.tsx
 yarn.lock
