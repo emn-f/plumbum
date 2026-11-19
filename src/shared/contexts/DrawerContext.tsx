@@ -7,14 +7,14 @@ interface IDrawerOptions {
     icon: string;
     path: string;
     label: string;
-};
+}
 
 interface IDrawerContextData {
     isDrawerClose: boolean;
     toggleDrawerClose: () => void;
     drawerOptions: IDrawerOptions[];
     setDrawerOptions: (newDrawerOptions: IDrawerOptions[]) => void;
-};
+}
 
 const DrawerContext = createContext({} as IDrawerContextData);
 
