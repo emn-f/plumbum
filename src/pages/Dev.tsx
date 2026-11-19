@@ -1,17 +1,15 @@
-import React, { useState } from "react";
+import React from "react";
 
 import { Navbar } from '../shared/components/Navbar';
 import { Rodape } from '../shared/components/Rodape';
 
 import './../shared/styles/style.css';
 
-type Props = {};
-
 interface IDev {
     children?: React.ReactNode;
-};
+}
 
-export const Dev: React.FC<IDev> = ({ children }) => {
+export const Dev: React.FC<IDev> = () => {
     return (
         <html className="bgdBodyFP">
             <head>
