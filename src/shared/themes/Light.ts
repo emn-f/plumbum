@@ -1,29 +1,30 @@
 import { createTheme } from '@mui/material';
+import { LIGHT_EDITORIAL } from './editorial';
 
 export const LightTheme = createTheme({
   palette: {
     mode: 'light',
     primary: {
-      main: '#FBC02D',
-      dark: '#D9A404',
+      main: LIGHT_EDITORIAL.gold,
+      dark: LIGHT_EDITORIAL.goldHover,
       light: '#FFF176',
-      contrastText: '#231F1A',
+      contrastText: LIGHT_EDITORIAL.ink,
     },
     secondary: {
-      main: '#0097A7',
-      dark: '#006978',
+      main: LIGHT_EDITORIAL.teal,
+      dark: LIGHT_EDITORIAL.tealText,
       light: '#4DD0E1',
       contrastText: '#FFFFFF',
     },
     background: {
-      default: '#FBF9F5',
-      paper: '#FFFFFF',
+      default: LIGHT_EDITORIAL.bg,
+      paper: LIGHT_EDITORIAL.card,
     },
     text: {
-      primary: '#231F1A',
-      secondary: '#5C5248',
+      primary: LIGHT_EDITORIAL.ink,
+      secondary: LIGHT_EDITORIAL.muted,
     },
-    divider: '#E6DDD0',
+    divider: LIGHT_EDITORIAL.borderSoft,
   },
   typography: {
     fontFamily: '"Plus Jakarta Sans", "Roboto", sans-serif',
@@ -41,14 +42,14 @@ export const LightTheme = createTheme({
     MuiPaper: {
       styleOverrides: {
         outlined: {
-          borderColor: '#E6DDD0',
+          borderColor: LIGHT_EDITORIAL.borderSoft,
         },
       },
     },
     MuiCard: {
       styleOverrides: {
         root: {
-          borderColor: '#E6DDD0',
+          borderColor: LIGHT_EDITORIAL.borderSoft,
           boxShadow: '0 4px 20px rgba(63, 43, 18, 0.05)',
         },
       },

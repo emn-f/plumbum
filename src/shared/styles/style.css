@@ -11,6 +11,11 @@ body {
   color: #231F1A;
 }
 
+[data-theme='dark'] body {
+  background-color: #1B1610;
+  color: #F5EFE6;
+}
+
 .plumbum-serif {
   font-family: 'Newsreader', Georgia, serif;
 }
@@ -24,6 +29,11 @@ body {
   border: 1px solid #D5BDA7;
 }
 
+[data-theme='dark'] .plumbum-parchment {
+  background-color: #2F261C;
+  border-color: #4D3E2E;
+}
+
 .plumbum-notebook-paper {
   background-color: #FFFDF9;
   background-image: linear-gradient(to bottom, transparent 35px, rgba(213, 189, 167, 0.35) 36px);
@@ -32,7 +42,18 @@ body {
   border-left: 3px solid rgba(183, 75, 62, 0.35);
 }
 
+[data-theme='dark'] .plumbum-notebook-paper {
+  background-color: #241D15;
+  background-image: linear-gradient(to bottom, transparent 35px, rgba(213, 189, 167, 0.14) 36px);
+  border-left-color: rgba(229, 115, 115, 0.32);
+}
+
 .plumbum-espresso-bar {
   background-color: #3F2B12;
+  color: #FBF9F5;
+}
+
+[data-theme='dark'] .plumbum-espresso-bar {
+  background-color: #2A1D0D;
   color: #FBF9F5;
 }

@@ -1,29 +1,30 @@
 import { createTheme } from '@mui/material';
+import { DARK_EDITORIAL } from './editorial';
 
 export const DarkTheme = createTheme({
   palette: {
     mode: 'dark',
     primary: {
-      main: '#FBC02D',
-      dark: '#D9A404',
+      main: DARK_EDITORIAL.gold,
+      dark: DARK_EDITORIAL.goldHover,
       light: '#FFF176',
       contrastText: '#231F1A',
     },
     secondary: {
-      main: '#26C6DA',
+      main: DARK_EDITORIAL.teal,
       dark: '#0097A7',
       light: '#80DEEA',
       contrastText: '#1B1610',
     },
     background: {
-      default: '#1B1610',
-      paper: '#261F17',
+      default: DARK_EDITORIAL.bg,
+      paper: DARK_EDITORIAL.card,
     },
     text: {
-      primary: '#F5EFE6',
-      secondary: '#D5BDA7',
+      primary: DARK_EDITORIAL.ink,
+      secondary: DARK_EDITORIAL.muted,
     },
-    divider: '#3F3325',
+    divider: DARK_EDITORIAL.borderSoft,
   },
   typography: {
     fontFamily: '"Plus Jakarta Sans", "Roboto", sans-serif',
@@ -38,6 +39,21 @@ export const DarkTheme = createTheme({
     borderRadius: 10,
   },
   components: {
+    MuiPaper: {
+      styleOverrides: {
+        outlined: {
+          borderColor: DARK_EDITORIAL.border,
+        },
+      },
+    },
+    MuiCard: {
+      styleOverrides: {
+        root: {
+          borderColor: DARK_EDITORIAL.border,
+          boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)',
+        },
+      },
+    },
     MuiButton: {
       styleOverrides: {
         root: {
