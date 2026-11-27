@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "alethe": {
+      "command": "/bin/sh",
+      "args": [
+        "/run/user/1000/alethe/alethe-mcp-bridge-243c2752.sh"
+      ]
+    }
+  }
+}

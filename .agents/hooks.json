@@ -1,0 +1,50 @@
+{
+  "alethe": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "/bin/sh '/run/user/1000/alethe/alethe-antigravity-hook-forward-243c2752.sh'",
+        "timeout": 5
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "/bin/sh '/run/user/1000/alethe/alethe-antigravity-hook-forward-243c2752.sh'",
+        "timeout": 5
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh '/run/user/1000/alethe/alethe-antigravity-hook-forward-243c2752.sh'",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh '/run/user/1000/alethe/alethe-antigravity-hook-forward-243c2752.sh'",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "/bin/sh '/run/user/1000/alethe/alethe-antigravity-hook-forward-243c2752.sh'",
+        "timeout": 5
+      }
+    ]
+  }
+}
