@@ -40,6 +40,7 @@ import { useNavigate } from 'react-router-dom';
 import { Navbar } from '../../shared/components/Navbar';
 import { Rodape } from '../../shared/components/Rodape';
 import { useFichaPlanejamento } from '../../shared/contexts/FichaPlanejamentoContext';
+import { useEditorialPalette } from '../../shared/themes';
 import {
   DICAS_PEDAGOGICAS,
   EtapaPlanejamento,
@@ -150,6 +151,7 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
 }) => {
   const navigate = useNavigate();
   const { ficha, saveStatus, lastSavedAt } = useFichaPlanejamento();
+  const ed = useEditorialPalette();
 
   const [dicaOpen, setDicaOpen] = useState(true);
   const [aiOpen, setAiOpen] = useState(false);
@@ -338,15 +340,15 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
   };
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#FBF9F5' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: ed.bg }}>
       <Navbar />
 
       {/* Espresso contextual top bar */}
       <Box
         sx={{
-          bgcolor: '#3F2B12',
-          color: '#FBF9F5',
-          borderBottom: '2px solid #D5BDA7',
+          bgcolor: ed.espresso,
+          color: ed.espressoText,
+          borderBottom: `2px solid ${ed.border}`,
           py: 1.25,
         }}
       >
@@ -430,19 +432,19 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
             p: 2,
             mb: 2.5,
             borderRadius: 2,
-            bgcolor: '#FFFDF9',
-            border: '1px solid #D5BDA7',
+            bgcolor: ed.surface,
+            border: `1px solid ${ed.border}`,
           }}
         >
           <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 1 }}>
-            <Typography variant="caption" color="#5D4933" fontWeight={600}>
+            <Typography variant="caption" color={ed.mutedAlt} fontWeight={600}>
               Etapa {activeStepIndex + 1} de {WIZARD_STEPS.length} — {WIZARD_STEPS[activeStepIndex]?.label}
             </Typography>
             <Typography
               variant="caption"
               sx={{
                 fontFamily: "'JetBrains Mono', monospace",
-                color: '#0097A7',
+                color: ed.tealText,
                 fontWeight: 700,
               }}
             >
@@ -456,9 +458,9 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
               height: 6,
               borderRadius: 3,
               mb: 2,
-              bgcolor: '#F5EFE6',
+              bgcolor: ed.parchment,
               '& .MuiLinearProgress-bar': {
-                bgcolor: '#FBC02D',
+                bgcolor: ed.gold,
                 borderRadius: 3,
               },
             }}
@@ -470,8 +472,8 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
               alternativeLabel
               sx={{
                 minWidth: 720,
-                '& .MuiStepIcon-root.Mui-active': { color: '#3F2B12' },
-                '& .MuiStepIcon-root.Mui-completed': { color: '#0097A7' },
+                '& .MuiStepIcon-root.Mui-active': { color: ed.heading },
+                '& .MuiStepIcon-root.Mui-completed': { color: ed.teal },
               }}
             >
               {WIZARD_STEPS.map((step) => (
@@ -480,7 +482,7 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
                     <Typography
                       variant="caption"
                       fontWeight={step.key === stepKey ? 700 : 500}
-                      color={step.key === stepKey ? '#3F2B12' : 'text.secondary'}
+                      color={step.key === stepKey ? ed.heading : 'text.secondary'}
                     >
                       {step.shortLabel}
                     </Typography>
@@ -498,9 +500,9 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
             sx={{
               mb: 2.5,
               borderRadius: 2,
-              border: '1px solid #D5BDA7',
-              borderLeft: '4px solid #FBC02D',
-              bgcolor: '#F5EFE6',
+              border: `1px solid ${ed.border}`,
+              borderLeft: `4px solid ${ed.gold}`,
+              bgcolor: ed.parchment,
               overflow: 'hidden',
             }}
           >
@@ -512,33 +514,34 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
               onClick={() => setDicaOpen((prev) => !prev)}
             >
               <Stack direction="row" spacing={1} alignItems="center">
-                <LightbulbIcon sx={{ color: '#D49B00' }} fontSize="small" />
+                <LightbulbIcon sx={{ color: ed.goldText }} fontSize="small" />
                 <Typography
                   variant="subtitle2"
                   fontWeight={700}
-                  sx={{ fontFamily: "'Newsreader', Georgia, serif", fontSize: '1.02rem', color: '#3F2B12' }}
+                  sx={{ fontFamily: "'Newsreader', Georgia, serif", fontSize: '1.02rem', color: ed.heading }}
                 >
                   Dica Pedagógica — {dica.titulo}
                 </Typography>
               </Stack>
-              <IconButton size="small" aria-label="Alternar dica pedagógica" sx={{ color: '#3F2B12' }}>
+              <IconButton size="small" aria-label="Alternar dica pedagógica" sx={{ color: ed.heading }}>
                 {dicaOpen ? <ExpandLessIcon /> : <ExpandMoreIcon />}
               </IconButton>
             </Stack>
 
             <Collapse in={dicaOpen}>
-              <Divider sx={{ borderColor: '#D5BDA7' }} />
+              <Divider sx={{ borderColor: ed.border }} />
               <Box sx={{ p: 2 }}>
-                <Typography variant="body2" color="#4A3B2C" sx={{ mb: 1.25 }}>
+                <Typography variant="body2" color={ed.mutedBody} sx={{ mb: 1.25 }}>
                   {dica.descricao}
                 </Typography>
                 <Alert
                   severity="info"
                   sx={{
                     mb: 1.5,
-                    bgcolor: '#FFFDF9',
-                    border: '1px solid #D5BDA7',
-                    '& .MuiAlert-icon': { color: '#0097A7' },
+                    bgcolor: ed.surface,
+                    color: ed.ink,
+                    border: `1px solid ${ed.border}`,
+                    '& .MuiAlert-icon': { color: ed.tealText },
                   }}
                 >
                   <strong>Dica principal:</strong> {dica.dicaPrincipal}
@@ -551,12 +554,12 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
 
                 {dica.exemplos.length > 0 && (
                   <Box sx={{ mb: 1.5 }}>
-                    <Typography variant="caption" fontWeight={700} color="#5D4933">
+                    <Typography variant="caption" fontWeight={700} color={ed.mutedAlt}>
                       Exemplos:
                     </Typography>
                     <Stack spacing={0.5} sx={{ mt: 0.5 }}>
                       {dica.exemplos.map((ex, idx) => (
-                        <Typography key={idx} variant="body2" sx={{ pl: 1.25, borderLeft: '3px solid #FBC02D', color: '#231F1A' }}>
+                        <Typography key={idx} variant="body2" sx={{ pl: 1.25, borderLeft: `3px solid ${ed.gold}`, color: ed.ink }}>
                           {ex}
                         </Typography>
                       ))}
@@ -566,18 +569,18 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
 
                 {dica.checklist.length > 0 && (
                   <Box>
-                    <Typography variant="caption" fontWeight={700} color="#5D4933">
+                    <Typography variant="caption" fontWeight={700} color={ed.mutedAlt}>
                       Checklist da etapa:
                     </Typography>
                     <List dense disablePadding sx={{ mt: 0.5 }}>
                       {dica.checklist.map((item, idx) => (
                         <ListItem key={idx} disableGutters sx={{ py: 0.25 }}>
                           <ListItemIcon sx={{ minWidth: 26 }}>
-                            <CheckCircleOutlineIcon fontSize="small" sx={{ color: '#0097A7' }} />
+                            <CheckCircleOutlineIcon fontSize="small" sx={{ color: ed.tealText }} />
                           </ListItemIcon>
                           <ListItemText
                             primary={item}
-                            primaryTypographyProps={{ variant: 'body2', color: '#231F1A' }}
+                            primaryTypographyProps={{ variant: 'body2', color: ed.ink }}
                           />
                         </ListItem>
                       ))}
@@ -595,8 +598,8 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
           sx={{
             p: { xs: 2.5, md: 3.5 },
             borderRadius: 2,
-            bgcolor: '#FFFDF9',
-            border: '1px solid #D5BDA7',
+            bgcolor: ed.surface,
+            border: `1px solid ${ed.border}`,
           }}
         >
           <Box sx={{ mb: 2.5 }}>
@@ -606,7 +609,7 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
               gutterBottom
               sx={{
                 fontFamily: "'Newsreader', Georgia, serif",
-                color: '#3F2B12',
+                color: ed.heading,
               }}
             >
               {title}
@@ -625,7 +628,7 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
               direction="row"
               justifyContent="space-between"
               alignItems="center"
-              sx={{ mt: 4, pt: 2.5, borderTop: '1px solid #D5BDA7' }}
+              sx={{ mt: 4, pt: 2.5, borderTop: `1px solid ${ed.border}` }}
             >
               {resolvedBackPath ? (
                 <Button
@@ -635,9 +638,9 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
                   sx={{
                     textTransform: 'none',
                     fontWeight: 600,
-                    color: '#3F2B12',
-                    borderColor: '#D5BDA7',
-                    '&:hover': { borderColor: '#3F2B12', bgcolor: '#F5EFE6' },
+                    color: ed.heading,
+                    borderColor: ed.border,
+                    '&:hover': { borderColor: ed.heading, bgcolor: ed.parchment },
                   }}
                 >
                   Voltar
@@ -731,7 +734,8 @@ export const WizardLayout: React.FC<WizardLayoutProps> = ({
                   sx={{
                     p: 1.5,
                     borderRadius: 2,
-                    bgcolor: msg.role === 'user' ? 'primary.50' : 'grey.100',
+                    bgcolor: msg.role === 'user' ? 'primary.main' : 'action.hover',
+                    color: msg.role === 'user' ? 'primary.contrastText' : 'text.primary',
                     alignSelf: msg.role === 'user' ? 'flex-end' : 'flex-start',
                     maxWidth: '92%',
                   }}

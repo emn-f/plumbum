@@ -28,6 +28,7 @@ import {
   useAuthContext,
   useDrawerContext,
 } from '../contexts';
+import { useEditorialPalette } from '../themes';
 
 interface INavbar {
   children?: React.ReactNode;
@@ -49,6 +50,7 @@ export const Navbar: React.FC<INavbar> = () => {
   const { toggleDrawerClose } = useDrawerContext();
   const { themeName, toggleTheme } = useAppThemeContext();
   const { user, isAuthenticated, logout } = useAuthContext();
+  const ed = useEditorialPalette();
 
   const portalPath = user?.user_tipo === 'P' ? '/login/prof' : '/new';
 
@@ -72,7 +74,7 @@ export const Navbar: React.FC<INavbar> = () => {
       position="sticky"
       elevation={0}
       sx={{
-        bgcolor: '#3F2B12',
+        bgcolor: ed.espresso,
         color: '#FBF9F5',
         borderBottom: '1px solid rgba(213, 189, 167, 0.25)',
       }}

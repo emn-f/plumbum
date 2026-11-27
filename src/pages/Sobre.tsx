@@ -18,6 +18,7 @@ import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import { Link as RouterLink } from 'react-router-dom';
 import { Navbar } from '../shared/components/Navbar';
 import { Rodape } from '../shared/components/Rodape';
+import { useEditorialPalette } from '../shared/themes';
 import mosaicoLogo from '../shared/components/imgs/rodape/mosaico.png';
 import lapisBanner from '../shared/components/imgs/lapis-2.jpg';
 
@@ -45,8 +46,10 @@ const ROADMAP_ITEMS = [
 ];
 
 export const Sobre: React.FC = () => {
+  const ed = useEditorialPalette();
+
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#FBF9F5' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: ed.bg }}>
       <Navbar />
 
       {/* Espresso Header Banner */}
@@ -129,20 +132,20 @@ export const Sobre: React.FC = () => {
               sx={{
                 height: '100%',
                 borderRadius: 3,
-                border: '1px solid #D5BDA7',
-                bgcolor: '#F5EFE6',
+                border: `1px solid ${ed.border}`,
+                bgcolor: ed.parchment,
               }}
             >
               <CardContent sx={{ p: 3 }}>
-                <GroupsIcon sx={{ fontSize: 34, color: '#0097A7', mb: 1.5 }} />
+                <GroupsIcon sx={{ fontSize: 34, color: ed.tealText, mb: 1.5 }} />
                 <Typography
                   variant="h6"
-                  sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: '#3F2B12' }}
+                  sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: ed.heading }}
                   gutterBottom
                 >
                   Grupo de Pesquisa Mosaico
                 </Typography>
-                <Typography variant="body2" color="#5C5248" sx={{ lineHeight: 1.75 }}>
+                <Typography variant="body2" color={ed.muted} sx={{ lineHeight: 1.75 }}>
                   Vinculado ao IFBA – Campus Camaçari e registrado no Diretório
                   dos Grupos de Pesquisa do CNPq, o Grupo Mosaico investiga
                   práticas de leitura, escrita, tecnologias digitais e formação
@@ -158,20 +161,20 @@ export const Sobre: React.FC = () => {
               sx={{
                 height: '100%',
                 borderRadius: 3,
-                border: '1px solid #D5BDA7',
-                bgcolor: '#F5EFE6',
+                border: `1px solid ${ed.border}`,
+                bgcolor: ed.parchment,
               }}
             >
               <CardContent sx={{ p: 3 }}>
-                <ScienceIcon sx={{ fontSize: 34, color: '#D9A404', mb: 1.5 }} />
+                <ScienceIcon sx={{ fontSize: 34, color: ed.goldText, mb: 1.5 }} />
                 <Typography
                   variant="h6"
-                  sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: '#3F2B12' }}
+                  sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: ed.heading }}
                   gutterBottom
                 >
                   PIBIC 2021–2022
                 </Typography>
-                <Typography variant="body2" color="#5C5248" sx={{ lineHeight: 1.75 }}>
+                <Typography variant="body2" color={ed.muted} sx={{ lineHeight: 1.75 }}>
                   O projeto foi concebido no âmbito do Programa Institucional de
                   Bolsas de Iniciação Científica (PIBIC 2021–2022), desenvolvido
                   por <strong>Emanuel Arlan</strong> sob orientação da{' '}
@@ -187,20 +190,20 @@ export const Sobre: React.FC = () => {
               sx={{
                 height: '100%',
                 borderRadius: 3,
-                border: '1px solid #D5BDA7',
-                bgcolor: '#F5EFE6',
+                border: `1px solid ${ed.border}`,
+                bgcolor: ed.parchment,
               }}
             >
               <CardContent sx={{ p: 3 }}>
-                <EmojiEventsIcon sx={{ fontSize: 34, color: '#3F2B12', mb: 1.5 }} />
+                <EmojiEventsIcon sx={{ fontSize: 34, color: ed.heading, mb: 1.5 }} />
                 <Typography
                   variant="h6"
-                  sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: '#3F2B12' }}
+                  sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: ed.heading }}
                   gutterBottom
                 >
                   Reconhecimento no CONNEPI
                 </Typography>
-                <Typography variant="body2" color="#5C5248" sx={{ lineHeight: 1.75 }}>
+                <Typography variant="body2" color={ed.muted} sx={{ lineHeight: 1.75 }}>
                   Os resultados da pesquisa e a prototipagem da plataforma foram
                   apresentados no <strong>CONNEPI</strong> (Congresso
                   Norte-Nordeste de Pesquisa e Inovação), consolidando a
@@ -217,21 +220,21 @@ export const Sobre: React.FC = () => {
           sx={{
             p: { xs: 3, md: 4 },
             borderRadius: 3,
-            border: '1px solid #D5BDA7',
-            bgcolor: '#FFFFFF',
+            border: `1px solid ${ed.border}`,
+            bgcolor: ed.card,
             mb: 5,
           }}
         >
           <Stack direction="row" spacing={1.5} alignItems="center" mb={2}>
-            <CodeIcon sx={{ color: '#3F2B12', fontSize: 28 }} />
+            <CodeIcon sx={{ color: ed.heading, fontSize: 28 }} />
             <Typography
               variant="h4"
-              sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: '#3F2B12' }}
+              sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: ed.heading }}
             >
               Evolução Open Source
             </Typography>
           </Stack>
-          <Typography variant="body1" color="#5C5248" mb={3} sx={{ lineHeight: 1.75 }}>
+          <Typography variant="body1" color={ed.muted} mb={3} sx={{ lineHeight: 1.75 }}>
             O Plumbum evolui de forma aberta para atender escolas públicas,
             institutos federais e projetos de extensão. Confira os pilares da
             versão atual:
@@ -244,19 +247,19 @@ export const Sobre: React.FC = () => {
                   sx={{
                     p: 2.5,
                     borderRadius: 2,
-                    bgcolor: '#F5EFE6',
-                    border: '1px solid #D5BDA7',
+                    bgcolor: ed.parchment,
+                    border: `1px solid ${ed.border}`,
                     height: '100%',
                   }}
                 >
                   <Typography
                     variant="subtitle1"
-                    sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: '#3F2B12' }}
+                    sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: ed.heading }}
                     gutterBottom
                   >
                     {item.title}
                   </Typography>
-                  <Typography variant="body2" color="#5C5248" sx={{ lineHeight: 1.65 }}>
+                  <Typography variant="body2" color={ed.muted} sx={{ lineHeight: 1.65 }}>
                     {item.description}
                   </Typography>
                 </Box>
@@ -290,9 +293,9 @@ export const Sobre: React.FC = () => {
             sx={{
               textTransform: 'none',
               fontWeight: 600,
-              borderColor: '#D5BDA7',
-              color: '#3F2B12',
-              '&:hover': { borderColor: '#3F2B12', bgcolor: '#F5EFE6' },
+              borderColor: ed.border,
+              color: ed.heading,
+              '&:hover': { borderColor: ed.heading, bgcolor: ed.parchment },
             }}
           >
             Falar com a equipe

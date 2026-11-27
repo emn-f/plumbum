@@ -23,6 +23,7 @@ import { useNavigate } from 'react-router-dom';
 import { FichaPlanejamento } from '../../shared/types/models';
 import { useAuthContext } from '../../shared/contexts/AuthContext';
 import { useFichaPlanejamento } from '../../shared/contexts/FichaPlanejamentoContext';
+import { useEditorialPalette } from '../../shared/themes';
 import { plumbumService } from '../../shared/services/api/plumbumService';
 import {
   analisarPlanejamento,
@@ -34,6 +35,7 @@ export const Resumo: React.FC = () => {
   const navigate = useNavigate();
   const { user, refreshUser } = useAuthContext();
   const { ficha, updateFicha, saveNow } = useFichaPlanejamento();
+  const ed = useEditorialPalette();
 
   const [submitting, setSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState<{
@@ -146,7 +148,7 @@ export const Resumo: React.FC = () => {
             p: 2.5,
             borderRadius: 2,
             borderColor: analise.aprovado ? 'success.main' : 'warning.main',
-            bgcolor: analise.aprovado ? '#F4FBF6' : '#FFFBF2',
+            bgcolor: analise.aprovado ? ed.successSoft : ed.warningSoft,
           }}
         >
           <Stack
@@ -179,7 +181,7 @@ export const Resumo: React.FC = () => {
 
           <Grid container spacing={2}>
             <Grid item xs={12} md={6}>
-              <Typography variant="subtitle2" fontWeight={700} color="success.dark" gutterBottom>
+              <Typography variant="subtitle2" fontWeight={700} color="success.main" gutterBottom>
                 Pontos Fortes ({analise.pontosFortes.length})
               </Typography>
               {analise.pontosFortes.length === 0 ? (
@@ -201,11 +203,11 @@ export const Resumo: React.FC = () => {
             </Grid>
 
             <Grid item xs={12} md={6}>
-              <Typography variant="subtitle2" fontWeight={700} color="warning.dark" gutterBottom>
+              <Typography variant="subtitle2" fontWeight={700} color="warning.main" gutterBottom>
                 Pendências ({analise.pendencias.length})
               </Typography>
               {analise.pendencias.length === 0 ? (
-                <Typography variant="body2" color="success.dark">
+                <Typography variant="body2" color="success.main">
                   Nenhuma pendência! Seu plano atende a todos os critérios obrigatórios.
                 </Typography>
               ) : (

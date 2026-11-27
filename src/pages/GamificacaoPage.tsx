@@ -32,11 +32,13 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { Navbar } from '../shared/components/Navbar';
 import { Rodape } from '../shared/components/Rodape';
 import { useAuthContext } from '../shared/contexts';
+import { useEditorialPalette } from '../shared/themes';
 import { plumbumService } from '../shared/services/api/plumbumService';
 import { Conquista, RankingEntry } from '../shared/types/models';
 
 export const GamificacaoPage: React.FC = () => {
   const { user } = useAuthContext();
+  const ed = useEditorialPalette();
 
   const [data, setData] = useState<{
     xp: number;
@@ -81,7 +83,7 @@ export const GamificacaoPage: React.FC = () => {
   const levelProgress = data ? data.xp % 100 : 0;
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#FBF9F5' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: ed.bg }}>
       <Navbar />
 
       <Container maxWidth="lg" sx={{ flex: 1, py: 4 }}>
@@ -91,9 +93,9 @@ export const GamificacaoPage: React.FC = () => {
           sx={{
             p: { xs: 2.5, md: 3.5 },
             mb: 3,
-            bgcolor: '#3F2B12',
-            color: '#FBF9F5',
-            border: '1px solid #5A3E1B',
+            bgcolor: ed.espresso,
+            color: ed.espressoText,
+            border: `1px solid ${ed.espressoBorder}`,
             borderRadius: 3,
           }}
         >
@@ -141,12 +143,12 @@ export const GamificacaoPage: React.FC = () => {
         {!user ? (
           <Paper
             variant="outlined"
-            sx={{ p: 4, textAlign: 'center', bgcolor: '#F5EFE6', borderColor: '#D5BDA7' }}
+            sx={{ p: 4, textAlign: 'center', bgcolor: ed.parchment, borderColor: ed.border }}
           >
             <Typography
               variant="h6"
               mb={1}
-              sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12', fontWeight: 700 }}
+              sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading, fontWeight: 700 }}
             >
               Faça login para acompanhar seu XP e conquistas
             </Typography>
@@ -166,7 +168,7 @@ export const GamificacaoPage: React.FC = () => {
           </Paper>
         ) : loading ? (
           <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
-            <CircularProgress sx={{ color: '#0097A7' }} />
+            <CircularProgress sx={{ color: ed.teal }} />
           </Box>
         ) : error || !data ? (
           <Alert severity="error">{error ?? 'Dados não disponíveis.'}</Alert>
@@ -177,19 +179,19 @@ export const GamificacaoPage: React.FC = () => {
               <Grid item xs={12} md={6}>
                 <Paper
                   variant="outlined"
-                  sx={{ p: 3, height: '100%', bgcolor: '#F5EFE6', borderColor: '#D5BDA7' }}
+                  sx={{ p: 3, height: '100%', bgcolor: ed.parchment, borderColor: ed.border }}
                 >
                   <Stack direction="row" spacing={2} alignItems="center" mb={1.5}>
-                    <EmojiEventsIcon sx={{ fontSize: 44, color: '#D9A404' }} />
+                    <EmojiEventsIcon sx={{ fontSize: 44, color: ed.goldText }} />
                     <Box>
                       <Typography
                         variant="h5"
                         fontWeight={700}
-                        sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12' }}
+                        sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading }}
                       >
                         Nível {data.nivel}
                       </Typography>
-                      <Typography variant="body2" color="#5C5248">
+                      <Typography variant="body2" color={ed.muted}>
                         {data.xp} XP acumulados
                       </Typography>
                     </Box>
@@ -201,11 +203,11 @@ export const GamificacaoPage: React.FC = () => {
                       height: 10,
                       borderRadius: 5,
                       mb: 1,
-                      bgcolor: '#E6DDD0',
-                      '& .MuiLinearProgress-bar': { bgcolor: '#0097A7' },
+                      bgcolor: ed.borderSoft,
+                      '& .MuiLinearProgress-bar': { bgcolor: ed.teal },
                     }}
                   />
-                  <Typography variant="caption" color="#5C5248">
+                  <Typography variant="caption" color={ed.muted}>
                     Faltam {100 - levelProgress} XP para alcançar o Nível {data.nivel + 1}
                   </Typography>
                 </Paper>
@@ -214,22 +216,22 @@ export const GamificacaoPage: React.FC = () => {
               <Grid item xs={12} sm={6} md={3}>
                 <Paper
                   variant="outlined"
-                  sx={{ p: 3, height: '100%', bgcolor: '#F5EFE6', borderColor: '#D5BDA7' }}
+                  sx={{ p: 3, height: '100%', bgcolor: ed.parchment, borderColor: ed.border }}
                 >
                   <Stack direction="row" spacing={1.5} alignItems="center" mb={1}>
                     <LocalFireDepartmentIcon sx={{ fontSize: 36, color: '#C62828' }} />
                     <Typography
                       variant="h4"
                       fontWeight={700}
-                      sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12' }}
+                      sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading }}
                     >
                       {data.streak_dias}
                     </Typography>
                   </Stack>
-                  <Typography variant="subtitle2" fontWeight={700} color="#3F2B12">
+                  <Typography variant="subtitle2" fontWeight={700} color={ed.heading}>
                     Dias de Sequência
                   </Typography>
-                  <Typography variant="caption" color="#5C5248">
+                  <Typography variant="caption" color={ed.muted}>
                     Mantenha sua prática constante de escrita
                   </Typography>
                 </Paper>
@@ -238,20 +240,20 @@ export const GamificacaoPage: React.FC = () => {
               <Grid item xs={12} sm={6} md={3}>
                 <Paper
                   variant="outlined"
-                  sx={{ p: 3, height: '100%', bgcolor: '#F5EFE6', borderColor: '#D5BDA7' }}
+                  sx={{ p: 3, height: '100%', bgcolor: ed.parchment, borderColor: ed.border }}
                 >
                   <Typography
                     variant="h4"
                     fontWeight={700}
                     mb={1}
-                    sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#0097A7' }}
+                    sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.tealText }}
                   >
                     {data.conquistas.filter((c) => c.desbloqueada).length} / {data.conquistas.length}
                   </Typography>
-                  <Typography variant="subtitle2" fontWeight={700} color="#3F2B12">
+                  <Typography variant="subtitle2" fontWeight={700} color={ed.heading}>
                     Conquistas
                   </Typography>
-                  <Typography variant="caption" color="#5C5248">
+                  <Typography variant="caption" color={ed.muted}>
                     Medalhas desbloqueadas
                   </Typography>
                 </Paper>
@@ -263,7 +265,7 @@ export const GamificacaoPage: React.FC = () => {
               variant="h5"
               fontWeight={700}
               mb={2}
-              sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12' }}
+              sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading }}
             >
               Todas as Conquistas
             </Typography>
@@ -275,8 +277,8 @@ export const GamificacaoPage: React.FC = () => {
                     sx={{
                       height: '100%',
                       opacity: conq.desbloqueada ? 1 : 0.72,
-                      bgcolor: conq.desbloqueada ? '#FFFFFF' : '#F5EFE6',
-                      borderColor: conq.desbloqueada ? '#0097A7' : '#D5BDA7',
+                      bgcolor: conq.desbloqueada ? ed.card : ed.parchment,
+                      borderColor: conq.desbloqueada ? ed.teal : ed.border,
                     }}
                   >
                     <CardContent>
@@ -289,8 +291,8 @@ export const GamificacaoPage: React.FC = () => {
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            bgcolor: conq.desbloqueada ? '#0097A7' : '#E6DDD0',
-                            color: conq.desbloqueada ? '#FFFFFF' : '#5C5248',
+                            bgcolor: conq.desbloqueada ? '#0097A7' : ed.chipNeutralBg,
+                            color: conq.desbloqueada ? '#FFFFFF' : ed.muted,
                           }}
                         >
                           <Icon>{conq.icone}</Icon>
@@ -307,7 +309,7 @@ export const GamificacaoPage: React.FC = () => {
                         variant="subtitle1"
                         fontWeight={700}
                         gutterBottom
-                        sx={{ color: '#3F2B12' }}
+                        sx={{ color: ed.heading }}
                       >
                         {conq.titulo}
                       </Typography>
@@ -319,9 +321,9 @@ export const GamificacaoPage: React.FC = () => {
                         variant="outlined"
                         label={`+${conq.xp_bonus} XP`}
                         sx={{
-                          borderColor: '#D5BDA7',
-                          bgcolor: '#F5EFE6',
-                          color: '#3F2B12',
+                          borderColor: ed.border,
+                          bgcolor: ed.parchment,
+                          color: ed.heading,
                           fontWeight: 700,
                         }}
                       />
@@ -336,20 +338,20 @@ export const GamificacaoPage: React.FC = () => {
               variant="h5"
               fontWeight={700}
               mb={1.5}
-              sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12' }}
+              sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading }}
             >
               Classificação
             </Typography>
-            <Paper variant="outlined" sx={{ bgcolor: '#FFFFFF', borderColor: '#D5BDA7' }}>
+            <Paper variant="outlined" sx={{ bgcolor: ed.card, borderColor: ed.border }}>
               <Tabs
                 value={rankingTab}
                 onChange={(_e, val: 'turma' | 'plataforma') => setRankingTab(val)}
-                TabIndicatorProps={{ sx: { bgcolor: '#0097A7', height: 3 } }}
+                TabIndicatorProps={{ sx: { bgcolor: ed.teal, height: 3 } }}
                 sx={{
-                  bgcolor: '#F5EFE6',
-                  borderBottom: '1px solid #D5BDA7',
-                  '& .MuiTab-root': { color: '#5C5248', fontWeight: 600 },
-                  '& .Mui-selected': { color: '#3F2B12', fontWeight: 700 },
+                  bgcolor: ed.parchment,
+                  borderBottom: `1px solid ${ed.border}`,
+                  '& .MuiTab-root': { color: ed.muted, fontWeight: 600 },
+                  '& .Mui-selected': { color: ed.heading, fontWeight: 700 },
                 }}
               >
                 <Tab value="turma" label="Ranking da Turma" />
@@ -358,13 +360,13 @@ export const GamificacaoPage: React.FC = () => {
 
               <TableContainer>
                 <Table>
-                  <TableHead sx={{ bgcolor: '#FBF9F5' }}>
+                  <TableHead sx={{ bgcolor: ed.bg }}>
                     <TableRow>
-                      <TableCell sx={{ fontWeight: 700, color: '#3F2B12' }}>Posição</TableCell>
-                      <TableCell sx={{ fontWeight: 700, color: '#3F2B12' }}>Estudante</TableCell>
-                      <TableCell align="right" sx={{ fontWeight: 700, color: '#3F2B12' }}>Nível</TableCell>
-                      <TableCell align="right" sx={{ fontWeight: 700, color: '#3F2B12' }}>Textos Concluídos</TableCell>
-                      <TableCell align="right" sx={{ fontWeight: 700, color: '#3F2B12' }}>XP Total</TableCell>
+                      <TableCell sx={{ fontWeight: 700, color: ed.heading }}>Posição</TableCell>
+                      <TableCell sx={{ fontWeight: 700, color: ed.heading }}>Estudante</TableCell>
+                      <TableCell align="right" sx={{ fontWeight: 700, color: ed.heading }}>Nível</TableCell>
+                      <TableCell align="right" sx={{ fontWeight: 700, color: ed.heading }}>Textos Concluídos</TableCell>
+                      <TableCell align="right" sx={{ fontWeight: 700, color: ed.heading }}>XP Total</TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
@@ -384,8 +386,8 @@ export const GamificacaoPage: React.FC = () => {
                               bgcolor: isMe ? 'rgba(251, 192, 45, 0.16)' : undefined,
                             }}
                           >
-                            <TableCell sx={{ fontWeight: 700, color: '#3F2B12' }}>#{idx + 1}</TableCell>
-                            <TableCell sx={{ fontWeight: isMe ? 700 : 400, color: '#231F1A' }}>
+                            <TableCell sx={{ fontWeight: 700, color: ed.heading }}>#{idx + 1}</TableCell>
+                            <TableCell sx={{ fontWeight: isMe ? 700 : 400, color: ed.ink }}>
                               {entry.nome}{' '}
                               {isMe && (
                                 <Chip
@@ -402,7 +404,7 @@ export const GamificacaoPage: React.FC = () => {
                             </TableCell>
                             <TableCell align="right">Nível {entry.nivel}</TableCell>
                             <TableCell align="right">{entry.textos_concluidos}</TableCell>
-                            <TableCell align="right" sx={{ fontWeight: 700, color: '#3F2B12' }}>
+                            <TableCell align="right" sx={{ fontWeight: 700, color: ed.heading }}>
                               {entry.xp} XP
                             </TableCell>
                           </TableRow>

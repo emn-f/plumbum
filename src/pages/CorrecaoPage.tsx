@@ -31,6 +31,7 @@ import AssessmentIcon from '@mui/icons-material/Assessment';
 import { Navbar } from '../shared/components/Navbar';
 import { Rodape } from '../shared/components/Rodape';
 import { useAuthContext } from '../shared/contexts';
+import { useEditorialPalette } from '../shared/themes';
 import { plumbumService } from '../shared/services/api/plumbumService';
 import {
   CategoriaCorrecao,
@@ -73,6 +74,7 @@ const PLANO_CAMPOS = [
 export const CorrecaoPage: React.FC = () => {
   const { id_fp } = useParams<{ id_fp: string }>();
   const { user } = useAuthContext();
+  const ed = useEditorialPalette();
   const isProfessor = user?.user_tipo === 'P' || user?.user_tipo === 'A';
 
   const [tab, setTab] = useState<'plano' | 'texto'>('plano');
@@ -234,7 +236,7 @@ export const CorrecaoPage: React.FC = () => {
   const currentComments = tab === 'plano' ? comentariosPlano : comentariosTexto;
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#FBF9F5' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: ed.bg }}>
       <Navbar />
 
       <Container maxWidth="lg" sx={{ flex: 1, py: 4 }}>
@@ -244,9 +246,9 @@ export const CorrecaoPage: React.FC = () => {
           sx={{
             p: { xs: 2.5, md: 3 },
             mb: 3,
-            bgcolor: '#3F2B12',
-            color: '#FBF9F5',
-            border: '1px solid #5A3E1B',
+            bgcolor: ed.espresso,
+            color: ed.espressoText,
+            border: `1px solid ${ed.espressoBorder}`,
             borderRadius: 3,
           }}
         >
@@ -321,7 +323,7 @@ export const CorrecaoPage: React.FC = () => {
 
         {loading ? (
           <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
-            <CircularProgress sx={{ color: '#0097A7' }} />
+            <CircularProgress sx={{ color: ed.teal }} />
           </Box>
         ) : !ficha ? (
           <Alert severity="warning">Ficha de planejamento não encontrada.</Alert>
@@ -329,17 +331,17 @@ export const CorrecaoPage: React.FC = () => {
           <>
             <Paper
               variant="outlined"
-              sx={{ mb: 3, bgcolor: '#F5EFE6', borderColor: '#D5BDA7' }}
+              sx={{ mb: 3, bgcolor: ed.parchment, borderColor: ed.border }}
             >
               <Tabs
                 value={tab}
                 onChange={(_e, val: 'plano' | 'texto') => setTab(val)}
                 variant="scrollable"
                 scrollButtons="auto"
-                TabIndicatorProps={{ sx: { bgcolor: '#0097A7', height: 3 } }}
+                TabIndicatorProps={{ sx: { bgcolor: ed.teal, height: 3 } }}
                 sx={{
-                  '& .MuiTab-root': { color: '#5C5248', fontWeight: 600 },
-                  '& .Mui-selected': { color: '#3F2B12', fontWeight: 700 },
+                  '& .MuiTab-root': { color: ed.muted, fontWeight: 600 },
+                  '& .Mui-selected': { color: ed.heading, fontWeight: 700 },
                 }}
               >
                 <Tab
@@ -361,13 +363,13 @@ export const CorrecaoPage: React.FC = () => {
                 {tab === 'plano' ? (
                   <Paper
                     variant="outlined"
-                    sx={{ p: 3, bgcolor: '#FFFFFF', borderColor: '#D5BDA7' }}
+                    sx={{ p: 3, bgcolor: ed.card, borderColor: ed.border }}
                   >
                     <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
                       <Typography
                         variant="h6"
                         fontWeight={700}
-                        sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12' }}
+                        sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading }}
                       >
                         Ficha de Planejamento
                       </Typography>
@@ -386,7 +388,7 @@ export const CorrecaoPage: React.FC = () => {
                         <Typography
                           variant="body1"
                           fontWeight={700}
-                          sx={{ color: '#3F2B12', mt: 0.25 }}
+                          sx={{ color: ed.heading, mt: 0.25 }}
                         >
                           {ficha.fp_tema_titulo || ficha.fp_tema_personalizado || 'Não informado'}
                         </Typography>
@@ -395,7 +397,7 @@ export const CorrecaoPage: React.FC = () => {
                         </Typography>
                       </Box>
 
-                      <Divider sx={{ borderColor: '#E6DDD0' }} />
+                      <Divider sx={{ borderColor: ed.borderSoft }} />
 
                       <Box>
                         <Typography variant="caption" color="text.secondary" fontWeight={700}>
@@ -410,7 +412,7 @@ export const CorrecaoPage: React.FC = () => {
                                 size="small"
                                 label={pc}
                                 variant="outlined"
-                                sx={{ bgcolor: '#F5EFE6', borderColor: '#D5BDA7', color: '#3F2B12' }}
+                                sx={{ bgcolor: ed.parchment, borderColor: ed.border, color: ed.heading }}
                               />
                             ))}
                         </Stack>
@@ -447,12 +449,12 @@ export const CorrecaoPage: React.FC = () => {
 
                       <Paper
                         variant="outlined"
-                        sx={{ p: 2, bgcolor: '#F5EFE6', borderColor: '#D5BDA7' }}
+                        sx={{ p: 2, bgcolor: ed.parchment, borderColor: ed.border }}
                       >
                         <Typography
                           variant="caption"
                           fontWeight={700}
-                          sx={{ color: '#3F2B12', display: 'block', mb: 1 }}
+                          sx={{ color: ed.heading, display: 'block', mb: 1 }}
                         >
                           PROPOSTA DE INTERVENÇÃO
                         </Typography>
@@ -507,7 +509,7 @@ export const CorrecaoPage: React.FC = () => {
                 ) : (
                   <Paper
                     variant="outlined"
-                    sx={{ p: 3, bgcolor: '#FFFFFF', borderColor: '#D5BDA7' }}
+                    sx={{ p: 3, bgcolor: ed.card, borderColor: ed.border }}
                   >
                     {!texto ? (
                       <Alert severity="info">
@@ -519,7 +521,7 @@ export const CorrecaoPage: React.FC = () => {
                           <Typography
                             variant="h6"
                             fontWeight={700}
-                            sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12' }}
+                            sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading }}
                           >
                             {texto.titulo || 'Produção Textual'}
                           </Typography>
@@ -541,12 +543,12 @@ export const CorrecaoPage: React.FC = () => {
                           onMouseUp={handleTextSelection}
                           sx={{
                             p: 2.5,
-                            bgcolor: '#F5EFE6',
-                            borderColor: '#D5BDA7',
+                            bgcolor: ed.parchment,
+                            borderColor: ed.border,
                             whiteSpace: 'pre-line',
                             lineHeight: 1.85,
                             userSelect: 'text',
-                            color: '#231F1A',
+                            color: ed.ink,
                           }}
                         >
                           {texto.texto}
@@ -580,13 +582,13 @@ export const CorrecaoPage: React.FC = () => {
                 {isProfessor && (tab === 'plano' || texto) && (
                   <Paper
                     variant="outlined"
-                    sx={{ p: 2.5, mb: 3, bgcolor: '#F5EFE6', borderColor: '#D5BDA7' }}
+                    sx={{ p: 2.5, mb: 3, bgcolor: ed.parchment, borderColor: ed.border }}
                   >
                     <Typography
                       variant="subtitle1"
                       fontWeight={700}
                       mb={1.5}
-                      sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12', fontSize: '1.1rem' }}
+                      sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading, fontSize: '1.1rem' }}
                     >
                       Adicionar Comentário Categorizado
                     </Typography>
@@ -594,7 +596,7 @@ export const CorrecaoPage: React.FC = () => {
                     <form onSubmit={handleAddComentario}>
                       <Stack spacing={1.5}>
                         {tab === 'plano' && (
-                          <FormControl fullWidth size="small" sx={{ bgcolor: '#FFFFFF' }}>
+                          <FormControl fullWidth size="small" sx={{ bgcolor: ed.card }}>
                             <InputLabel>Campo do Plano</InputLabel>
                             <Select
                               label="Campo do Plano"
@@ -621,10 +623,10 @@ export const CorrecaoPage: React.FC = () => {
                               : 'Selecione no texto ou digite o trecho'
                           }
                           fullWidth
-                          sx={{ bgcolor: '#FFFFFF' }}
+                          sx={{ bgcolor: ed.card }}
                         />
 
-                        <FormControl fullWidth size="small" required sx={{ bgcolor: '#FFFFFF' }}>
+                        <FormControl fullWidth size="small" required sx={{ bgcolor: ed.card }}>
                           <InputLabel>Categoria</InputLabel>
                           <Select
                             label="Categoria"
@@ -647,7 +649,7 @@ export const CorrecaoPage: React.FC = () => {
                           onChange={(e) => setTituloComentario(e.target.value)}
                           placeholder="Ex.: Fortalecer conectivo conclusivo"
                           fullWidth
-                          sx={{ bgcolor: '#FFFFFF' }}
+                          sx={{ bgcolor: ed.card }}
                         />
 
                         <TextField
@@ -657,7 +659,7 @@ export const CorrecaoPage: React.FC = () => {
                           onChange={(e) => setTagsInput(e.target.value)}
                           placeholder="Ex.: coesão, repertório, competência-4"
                           fullWidth
-                          sx={{ bgcolor: '#FFFFFF' }}
+                          sx={{ bgcolor: ed.card }}
                         />
 
                         <TextField
@@ -669,7 +671,7 @@ export const CorrecaoPage: React.FC = () => {
                           value={comentarioTexto}
                           onChange={(e) => setComentarioTexto(e.target.value)}
                           fullWidth
-                          sx={{ bgcolor: '#FFFFFF' }}
+                          sx={{ bgcolor: ed.card }}
                         />
 
                         <Button
@@ -693,13 +695,13 @@ export const CorrecaoPage: React.FC = () => {
 
                 <Paper
                   variant="outlined"
-                  sx={{ p: 2.5, bgcolor: '#FFFFFF', borderColor: '#D5BDA7' }}
+                  sx={{ p: 2.5, bgcolor: ed.card, borderColor: ed.border }}
                 >
                   <Typography
                     variant="subtitle1"
                     fontWeight={700}
                     mb={1.5}
-                    sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12', fontSize: '1.1rem' }}
+                    sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading, fontSize: '1.1rem' }}
                   >
                     Comentários ({currentComments.length})
                   </Typography>
@@ -712,7 +714,7 @@ export const CorrecaoPage: React.FC = () => {
                         <Paper
                           key={com.id_comentario}
                           variant="outlined"
-                          sx={{ p: 1.75, bgcolor: '#FBF9F5', borderColor: '#D5BDA7' }}
+                          sx={{ p: 1.75, bgcolor: ed.bg, borderColor: ed.border }}
                         >
                           <Stack direction="row" justifyContent="space-between" alignItems="center" mb={0.75}>
                             <Chip
@@ -725,7 +727,7 @@ export const CorrecaoPage: React.FC = () => {
                             </Typography>
                           </Stack>
 
-                          <Typography variant="subtitle2" fontWeight={700} color="#3F2B12">
+                          <Typography variant="subtitle2" fontWeight={700} color={ed.heading}>
                             {com.titulo}
                           </Typography>
 
@@ -735,9 +737,9 @@ export const CorrecaoPage: React.FC = () => {
                               sx={{
                                 display: 'block',
                                 fontStyle: 'italic',
-                                color: '#5C5248',
-                                bgcolor: '#F5EFE6',
-                                borderLeft: '3px solid #0097A7',
+                                color: ed.muted,
+                                bgcolor: ed.parchment,
+                                borderLeft: `3px solid ${ed.teal}`,
                                 px: 1.25,
                                 py: 0.5,
                                 borderRadius: 1,
@@ -761,7 +763,7 @@ export const CorrecaoPage: React.FC = () => {
                                   size="small"
                                   label={`#${tag}`}
                                   variant="outlined"
-                                  sx={{ borderColor: '#D5BDA7', bgcolor: '#FFFFFF' }}
+                                  sx={{ borderColor: ed.border, bgcolor: ed.card }}
                                 />
                               ))}
                             </Stack>
@@ -784,7 +786,7 @@ export const CorrecaoPage: React.FC = () => {
       {/* Dialog: Concluir Correção */}
       <Dialog open={concluirDialogOpen} onClose={() => setConcluirDialogOpen(false)} maxWidth="sm" fullWidth>
         <form onSubmit={handleConcluirCorrecao}>
-          <DialogTitle sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12', fontWeight: 700 }}>
+          <DialogTitle sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading, fontWeight: 700 }}>
             {concluirTarget === 'plano'
               ? 'Concluir Correção I (Relatório Preliminar)'
               : 'Concluir Correção II (Relatório Final)'}

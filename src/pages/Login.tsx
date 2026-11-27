@@ -40,6 +40,7 @@ import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { Navbar } from '../shared/components/Navbar';
 import { Rodape } from '../shared/components/Rodape';
 import { useAuthContext } from '../shared/contexts';
+import { useEditorialPalette } from '../shared/themes';
 import { UserTipo } from '../shared/types/models';
 import backgroundLogin from '../shared/components/imgs/backgroundLogin.jpg';
 
@@ -73,6 +74,7 @@ const MOCK_GOOGLE_ACCOUNTS: MockGoogleAccount[] = [
 export const Login: React.FC = () => {
   const navigate = useNavigate();
   const { login, loginWithGoogle } = useAuthContext();
+  const ed = useEditorialPalette();
 
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -161,7 +163,7 @@ export const Login: React.FC = () => {
   };
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#FBF9F5' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: ed.bg }}>
       <Navbar />
 
       <Box sx={{ flex: 1, display: 'flex', alignItems: 'stretch' }}>
@@ -239,9 +241,9 @@ export const Login: React.FC = () => {
                 sx={{
                   width: '100%',
                   borderRadius: 3,
-                  bgcolor: '#FFFFFF',
-                  border: '1px solid #D5BDA7',
-                  boxShadow: '0 12px 32px rgba(63, 43, 18, 0.08)',
+                  bgcolor: ed.card,
+                  border: `1px solid ${ed.border}`,
+                  boxShadow: ed.shadowCard,
                 }}
               >
                 <CardContent sx={{ p: { xs: 3, sm: 4 } }}>
@@ -251,13 +253,13 @@ export const Login: React.FC = () => {
                       sx={{
                         fontFamily: '"Newsreader", Georgia, serif',
                         fontWeight: 700,
-                        color: '#3F2B12',
+                        color: ed.heading,
                       }}
                       gutterBottom
                     >
                       Entrar no Plumbum
                     </Typography>
-                    <Typography variant="body2" color="#5C5248">
+                    <Typography variant="body2" color={ed.muted}>
                       Acesse seu portal de planejamento, produção e correção textual.
                     </Typography>
                   </Box>
@@ -337,7 +339,7 @@ export const Login: React.FC = () => {
                           variant="body2"
                           underline="hover"
                           fontWeight={600}
-                          color="#0097A7"
+                          color={ed.tealText}
                         >
                           Esqueci minha senha
                         </Link>
@@ -370,8 +372,8 @@ export const Login: React.FC = () => {
                     </Stack>
                   </Box>
 
-                  <Divider sx={{ my: 3, borderColor: '#E6DDD0' }}>
-                    <Typography variant="caption" color="#5C5248">
+                  <Divider sx={{ my: 3, borderColor: ed.borderSoft }}>
+                    <Typography variant="caption" color={ed.muted}>
                       ou continue com
                     </Typography>
                   </Divider>
@@ -387,19 +389,19 @@ export const Login: React.FC = () => {
                       sx={{
                         textTransform: 'none',
                         fontWeight: 600,
-                        borderColor: '#D5BDA7',
-                        color: '#3F2B12',
-                        '&:hover': { borderColor: '#3F2B12', bgcolor: '#F5EFE6' },
+                        borderColor: ed.border,
+                        color: ed.heading,
+                        '&:hover': { borderColor: ed.heading, bgcolor: ed.parchment },
                       }}
                     >
                       Entrar com Google
                     </Button>
 
-                    <Divider sx={{ my: 1, borderColor: '#E6DDD0' }}>
+                    <Divider sx={{ my: 1, borderColor: ed.borderSoft }}>
                       <Chip
                         label="Acesso rápido de demonstração"
                         size="small"
-                        sx={{ bgcolor: '#F5EFE6', color: '#5C5248', fontWeight: 600 }}
+                        sx={{ bgcolor: ed.parchment, color: ed.muted, fontWeight: 600 }}
                       />
                     </Divider>
 
@@ -426,9 +428,9 @@ export const Login: React.FC = () => {
                         sx={{
                           textTransform: 'none',
                           fontWeight: 600,
-                          borderColor: '#D5BDA7',
-                          color: '#3F2B12',
-                          '&:hover': { borderColor: '#3F2B12', bgcolor: '#F5EFE6' },
+                          borderColor: ed.border,
+                          color: ed.heading,
+                          '&:hover': { borderColor: ed.heading, bgcolor: ed.parchment },
                         }}
                       >
                         Entrar como Professor Demo
@@ -437,14 +439,14 @@ export const Login: React.FC = () => {
                   </Stack>
 
                   <Box textAlign="center" mt={3}>
-                    <Typography variant="body2" color="#5C5248">
+                    <Typography variant="body2" color={ed.muted}>
                       Ainda não tem conta?{' '}
                       <Link
                         component={RouterLink}
                         to="/cadastro"
                         fontWeight={700}
                         underline="hover"
-                        color="#3F2B12"
+                        color={ed.heading}
                       >
                         Cadastre-se gratuitamente
                       </Link>
@@ -494,7 +496,7 @@ export const Login: React.FC = () => {
                     tipo: selectedGoogleTipo,
                   })
                 }
-                sx={{ borderRadius: 2, mb: 1, border: '1px solid #E6DDD0' }}
+                sx={{ borderRadius: 2, mb: 1, border: `1px solid ${ed.borderSoft}` }}
               >
                 <ListItemAvatar>
                   <Avatar sx={{ bgcolor: '#0097A7' }}>{acc.nome[0]}</Avatar>

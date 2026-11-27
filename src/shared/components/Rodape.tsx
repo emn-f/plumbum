@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Container, Divider, Grid, Link, Stack, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
+import { useEditorialPalette } from '../themes';
 import mosaicoLogo from './imgs/rodape/mosaico.png';
 import prpgiIfbaLogo from './imgs/rodape/prpgi_ifba.png';
 import cnpqLogo from './imgs/rodape/cnpq.png';
@@ -28,11 +29,13 @@ const INSTITUTIONAL_LOGOS = [
 ];
 
 export const Rodape: React.FC<IRodape> = () => {
+  const ed = useEditorialPalette();
+
   return (
     <Box
       component="footer"
       sx={{
-        bgcolor: '#3F2B12',
+        bgcolor: ed.espresso,
         color: '#D5BDA7',
         pt: 5,
         pb: 3,

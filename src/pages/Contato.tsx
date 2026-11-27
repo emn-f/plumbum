@@ -20,12 +20,15 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Link as RouterLink } from 'react-router-dom';
 import { Navbar } from '../shared/components/Navbar';
 import { Rodape } from '../shared/components/Rodape';
+import { useEditorialPalette } from '../shared/themes';
 import lapisBanner from '../shared/components/imgs/lapis-2.jpg';
 import mosaicoLogo from '../shared/components/imgs/rodape/mosaico.png';
 
 export const Contato: React.FC = () => {
+  const ed = useEditorialPalette();
+
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#FBF9F5' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: ed.bg }}>
       <Navbar />
 
       {/* Espresso Header Banner */}
@@ -81,20 +84,20 @@ export const Contato: React.FC = () => {
               sx={{
                 height: '100%',
                 borderRadius: 3,
-                border: '1px solid #D5BDA7',
-                bgcolor: '#F5EFE6',
+                border: `1px solid ${ed.border}`,
+                bgcolor: ed.parchment,
               }}
             >
               <CardContent sx={{ p: 3.5 }}>
-                <PersonOutlineIcon sx={{ fontSize: 34, color: '#D9A404', mb: 1.5 }} />
+                <PersonOutlineIcon sx={{ fontSize: 34, color: ed.goldText, mb: 1.5 }} />
                 <Typography
                   variant="h6"
-                  sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: '#3F2B12' }}
+                  sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: ed.heading }}
                   gutterBottom
                 >
                   Coordenação e Desenvolvimento
                 </Typography>
-                <Typography variant="body2" color="#5C5248" sx={{ lineHeight: 1.75 }}>
+                <Typography variant="body2" color={ed.muted} sx={{ lineHeight: 1.75 }}>
                   <strong>Desenvolvedor:</strong> Emanuel Arlan
                   <br />
                   <strong>Orientação:</strong> Profa. Lanuza Lima Santos
@@ -102,7 +105,7 @@ export const Contato: React.FC = () => {
                   <strong>E-mail:</strong>{' '}
                   <Link
                     href="mailto:emnarlanferreira@gmail.com"
-                    color="#0097A7"
+                    color={ed.tealText}
                     underline="hover"
                     fontWeight={600}
                   >
@@ -119,27 +122,27 @@ export const Contato: React.FC = () => {
               sx={{
                 height: '100%',
                 borderRadius: 3,
-                border: '1px solid #D5BDA7',
-                bgcolor: '#F5EFE6',
+                border: `1px solid ${ed.border}`,
+                bgcolor: ed.parchment,
               }}
             >
               <CardContent sx={{ p: 3.5 }}>
-                <SchoolIcon sx={{ fontSize: 34, color: '#0097A7', mb: 1.5 }} />
+                <SchoolIcon sx={{ fontSize: 34, color: ed.tealText, mb: 1.5 }} />
                 <Typography
                   variant="h6"
-                  sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: '#3F2B12' }}
+                  sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: ed.heading }}
                   gutterBottom
                 >
                   Grupo de Pesquisa Mosaico
                 </Typography>
-                <Typography variant="body2" color="#5C5248" sx={{ lineHeight: 1.75, mb: 2 }}>
+                <Typography variant="body2" color={ed.muted} sx={{ lineHeight: 1.75, mb: 2 }}>
                   Pesquisa aplicada em leitura, produção textual, formação docente e tecnologias educacionais no âmbito do CNPq.
                 </Typography>
                 <Link
                   href="http://dgp.cnpq.br/dgp/espelhogrupo/300704"
                   target="_blank"
                   rel="noopener noreferrer"
-                  color="#0097A7"
+                  color={ed.tealText}
                   underline="hover"
                   variant="body2"
                   fontWeight={700}
@@ -156,20 +159,20 @@ export const Contato: React.FC = () => {
               sx={{
                 height: '100%',
                 borderRadius: 3,
-                border: '1px solid #D5BDA7',
-                bgcolor: '#F5EFE6',
+                border: `1px solid ${ed.border}`,
+                bgcolor: ed.parchment,
               }}
             >
               <CardContent sx={{ p: 3.5 }}>
-                <LocationOnIcon sx={{ fontSize: 34, color: '#3F2B12', mb: 1.5 }} />
+                <LocationOnIcon sx={{ fontSize: 34, color: ed.heading, mb: 1.5 }} />
                 <Typography
                   variant="h6"
-                  sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: '#3F2B12' }}
+                  sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: ed.heading }}
                   gutterBottom
                 >
                   Localização Institucional
                 </Typography>
-                <Typography variant="body2" color="#5C5248" sx={{ lineHeight: 1.75 }}>
+                <Typography variant="body2" color={ed.muted} sx={{ lineHeight: 1.75 }}>
                   Instituto Federal da Bahia (IFBA) – Campus Camaçari
                   <br />
                   Loteamento Espaço Alfa s/n, Tv. Limoeiro
@@ -187,8 +190,8 @@ export const Contato: React.FC = () => {
           sx={{
             p: { xs: 3, md: 4 },
             borderRadius: 3,
-            bgcolor: '#FFFFFF',
-            border: '1px solid #D5BDA7',
+            bgcolor: ed.card,
+            border: `1px solid ${ed.border}`,
             display: 'flex',
             flexDirection: { xs: 'column', md: 'row' },
             alignItems: { xs: 'flex-start', md: 'center' },
@@ -199,10 +202,10 @@ export const Contato: React.FC = () => {
           <Stack direction="row" spacing={2.5} alignItems="center">
             <Box
               sx={{
-                bgcolor: '#F5EFE6',
+                bgcolor: '#FBF9F5',
                 p: 1.5,
                 borderRadius: 2,
-                border: '1px solid #D5BDA7',
+                border: `1px solid ${ed.border}`,
                 display: { xs: 'none', sm: 'block' },
               }}
             >
@@ -216,12 +219,12 @@ export const Contato: React.FC = () => {
             <Box>
               <Typography
                 variant="h5"
-                sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: '#3F2B12' }}
+                sx={{ fontFamily: '"Newsreader", Georgia, serif', fontWeight: 700, color: ed.heading }}
                 gutterBottom
               >
                 Quer utilizar o Plumbum com sua turma?
               </Typography>
-              <Typography variant="body2" color="#5C5248">
+              <Typography variant="body2" color={ed.muted}>
                 Crie uma conta de professor(a) ou teste agora mesmo com os perfis de demonstração.
               </Typography>
             </Box>
@@ -248,11 +251,11 @@ export const Contato: React.FC = () => {
               to="/login"
               variant="outlined"
               sx={{
-                borderColor: '#D5BDA7',
-                color: '#3F2B12',
+                borderColor: ed.border,
+                color: ed.heading,
                 textTransform: 'none',
                 fontWeight: 600,
-                '&:hover': { borderColor: '#3F2B12', bgcolor: '#F5EFE6' },
+                '&:hover': { borderColor: ed.heading, bgcolor: ed.parchment },
               }}
             >
               Entrar

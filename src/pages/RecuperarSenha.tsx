@@ -25,6 +25,7 @@ import { Link as RouterLink } from 'react-router-dom';
 import { Navbar } from '../shared/components/Navbar';
 import { Rodape } from '../shared/components/Rodape';
 import { plumbumService } from '../shared/services/api/plumbumService';
+import { useEditorialPalette } from '../shared/themes';
 import lapisImg from '../shared/components/imgs/lapis-1.jpg';
 
 interface RequestStepValues {
@@ -40,6 +41,7 @@ interface ConfirmStepValues {
 const STEPS = ['Solicitar código', 'Redefinir senha'];
 
 export const RecuperarSenha: React.FC = () => {
+  const ed = useEditorialPalette();
   const [activeStep, setActiveStep] = useState(0);
   const [targetEmail, setTargetEmail] = useState('');
   const [debugCode, setDebugCode] = useState<string | null>(null);
@@ -101,7 +103,7 @@ export const RecuperarSenha: React.FC = () => {
   };
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#FBF9F5' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: ed.bg }}>
       <Navbar />
 
       <Box sx={{ flex: 1, display: 'flex', alignItems: 'stretch' }}>
@@ -179,26 +181,26 @@ export const RecuperarSenha: React.FC = () => {
                 sx={{
                   width: '100%',
                   borderRadius: 3,
-                  bgcolor: '#FFFFFF',
-                  border: '1px solid #D5BDA7',
-                  boxShadow: '0 12px 32px rgba(63, 43, 18, 0.08)',
+                  bgcolor: ed.card,
+                  border: `1px solid ${ed.border}`,
+                  boxShadow: ed.shadowCard,
                 }}
               >
                 <CardContent sx={{ p: { xs: 3, sm: 4 } }}>
                   <Box textAlign="center" mb={3}>
-                    <LockResetIcon sx={{ fontSize: 42, color: '#D9A404', mb: 1 }} />
+                    <LockResetIcon sx={{ fontSize: 42, color: ed.goldText, mb: 1 }} />
                     <Typography
                       variant="h4"
                       sx={{
                         fontFamily: '"Newsreader", Georgia, serif',
                         fontWeight: 700,
-                        color: '#3F2B12',
+                        color: ed.heading,
                       }}
                       gutterBottom
                     >
                       Recuperar Senha
                     </Typography>
-                    <Typography variant="body2" color="#5C5248">
+                    <Typography variant="body2" color={ed.muted}>
                       Siga os dois passos abaixo para redefinir sua senha de acesso.
                     </Typography>
                   </Box>
@@ -238,13 +240,13 @@ export const RecuperarSenha: React.FC = () => {
                         sx={{
                           fontFamily: '"Newsreader", Georgia, serif',
                           fontWeight: 700,
-                          color: '#3F2B12',
+                          color: ed.heading,
                         }}
                         gutterBottom
                       >
                         Senha atualizada!
                       </Typography>
-                      <Typography variant="body2" color="#5C5248" mb={3}>
+                      <Typography variant="body2" color={ed.muted} mb={3}>
                         Você já pode acessar o Plumbum com sua nova senha.
                       </Typography>
                       <Button
@@ -393,8 +395,8 @@ export const RecuperarSenha: React.FC = () => {
                             disabled={loading}
                             sx={{
                               textTransform: 'none',
-                              borderColor: '#D5BDA7',
-                              color: '#3F2B12',
+                              borderColor: ed.border,
+                              color: ed.heading,
                             }}
                           >
                             Voltar
@@ -430,7 +432,7 @@ export const RecuperarSenha: React.FC = () => {
                       variant="body2"
                       underline="hover"
                       fontWeight={600}
-                      color="#0097A7"
+                      color={ed.tealText}
                     >
                       Voltar para o Login
                     </Link>

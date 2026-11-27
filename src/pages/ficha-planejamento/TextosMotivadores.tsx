@@ -12,12 +12,14 @@ import MenuBookIcon from '@mui/icons-material/MenuBook';
 import { Tema as TemaModel } from '../../shared/types/models';
 import { useAuthContext } from '../../shared/contexts/AuthContext';
 import { useFichaPlanejamento } from '../../shared/contexts/FichaPlanejamentoContext';
+import { useEditorialPalette } from '../../shared/themes';
 import { plumbumService } from '../../shared/services/api/plumbumService';
 import { WizardLayout } from './WizardLayout';
 
 export const TextosMotivadores: React.FC = () => {
   const { user } = useAuthContext();
   const { ficha, updateFicha } = useFichaPlanejamento();
+  const ed = useEditorialPalette();
 
   const [selectedTema, setSelectedTema] = useState<TemaModel | null>(null);
   const [loading, setLoading] = useState(false);
@@ -71,7 +73,7 @@ export const TextosMotivadores: React.FC = () => {
               <Paper
                 key={index}
                 variant="outlined"
-                sx={{ p: 2, borderRadius: 2, bgcolor: '#FAFAFA' }}
+                sx={{ p: 2, borderRadius: 2, bgcolor: ed.parchment, borderColor: ed.border }}
               >
                 <Stack direction="row" spacing={1} alignItems="center" sx={{ mb: 1 }}>
                   <MenuBookIcon fontSize="small" color="primary" />

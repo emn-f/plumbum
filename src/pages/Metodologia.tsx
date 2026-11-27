@@ -19,6 +19,7 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { Link as RouterLink } from 'react-router-dom';
 import { Navbar } from '../shared/components/Navbar';
 import { Rodape } from '../shared/components/Rodape';
+import { useEditorialPalette } from '../shared/themes';
 import lapisBanner from '../shared/components/imgs/lapis-2.jpg';
 
 const TEN_STEPS = [
@@ -85,8 +86,10 @@ const TEN_STEPS = [
 ];
 
 export const Metodologia: React.FC = () => {
+  const ed = useEditorialPalette();
+
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#FBF9F5' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: ed.bg }}>
       <Navbar />
 
       {/* Espresso Header Banner */}
@@ -146,8 +149,8 @@ export const Metodologia: React.FC = () => {
             p: { xs: 3, md: 4 },
             mb: 5,
             borderRadius: 3,
-            border: '1px solid #D5BDA7',
-            bgcolor: '#F5EFE6',
+            border: `1px solid ${ed.border}`,
+            bgcolor: ed.parchment,
           }}
         >
           <Typography
@@ -155,13 +158,13 @@ export const Metodologia: React.FC = () => {
             sx={{
               fontFamily: '"Newsreader", Georgia, serif',
               fontWeight: 700,
-              color: '#3F2B12',
+              color: ed.heading,
             }}
             gutterBottom
           >
             O Plano de Texto segundo Cabral (2013)
           </Typography>
-          <Typography variant="body1" color="#5C5248" paragraph sx={{ lineHeight: 1.8 }}>
+          <Typography variant="body1" color={ed.muted} paragraph sx={{ lineHeight: 1.8 }}>
             Na perspectiva da Linguística Textual e da didática da escrita
             apresentada por Cabral (2013), o <strong>plano de texto</strong> é o
             instrumento mediador entre a geração de ideias e a textualização
@@ -170,7 +173,7 @@ export const Metodologia: React.FC = () => {
             reduz a sobrecarga cognitiva, evita fugas ao tema e fortalece a
             coerência global.
           </Typography>
-          <Typography variant="body1" color="#5C5248" sx={{ lineHeight: 1.8 }}>
+          <Typography variant="body1" color={ed.muted} sx={{ lineHeight: 1.8 }}>
             No Plumbum, cada Ficha de Planejamento permanece privada enquanto
             estiver em <em>rascunho</em> e só é compartilhada com o docente quando
             o estudante decide enviá-la para análise.
@@ -183,13 +186,13 @@ export const Metodologia: React.FC = () => {
           sx={{
             fontFamily: '"Newsreader", Georgia, serif',
             fontWeight: 700,
-            color: '#3F2B12',
+            color: ed.heading,
           }}
           gutterBottom
         >
           O Fluxo em 10 Passos
         </Typography>
-        <Typography variant="body1" color="#5C5248" mb={3}>
+        <Typography variant="body1" color={ed.muted} mb={3}>
           Do recorte temático à versão final do texto, cada etapa organiza uma
           habilidade essencial da escrita acadêmica e dissertativa.
         </Typography>
@@ -202,12 +205,12 @@ export const Metodologia: React.FC = () => {
                 sx={{
                   height: '100%',
                   borderRadius: 3,
-                  border: '1px solid #D5BDA7',
-                  bgcolor: '#F5EFE6',
+                  border: `1px solid ${ed.border}`,
+                  bgcolor: ed.parchment,
                   transition: 'transform 0.15s ease, box-shadow 0.15s ease',
                   '&:hover': {
                     transform: 'translateY(-2px)',
-                    boxShadow: '0 8px 24px rgba(63, 43, 18, 0.08)',
+                    boxShadow: ed.shadowCard,
                   },
                 }}
               >
@@ -227,13 +230,13 @@ export const Metodologia: React.FC = () => {
                     sx={{
                       fontFamily: '"Newsreader", Georgia, serif',
                       fontWeight: 700,
-                      color: '#3F2B12',
+                      color: ed.heading,
                     }}
                     gutterBottom
                   >
                     {item.title}
                   </Typography>
-                  <Typography variant="body2" color="#5C5248" sx={{ lineHeight: 1.65 }}>
+                  <Typography variant="body2" color={ed.muted} sx={{ lineHeight: 1.65 }}>
                     {item.description}
                   </Typography>
                 </CardContent>
@@ -248,13 +251,13 @@ export const Metodologia: React.FC = () => {
           sx={{
             fontFamily: '"Newsreader", Georgia, serif',
             fontWeight: 700,
-            color: '#3F2B12',
+            color: ed.heading,
           }}
           gutterBottom
         >
           Modelo de Correção em Duas Etapas
         </Typography>
-        <Typography variant="body1" color="#5C5248" mb={3}>
+        <Typography variant="body1" color={ed.muted} mb={3}>
           A avaliação processual permite corrigir rumos ainda no planejamento,
           antes de consolidar o texto definitivo.
         </Typography>
@@ -266,15 +269,15 @@ export const Metodologia: React.FC = () => {
               sx={{
                 height: '100%',
                 borderRadius: 3,
-                border: '2px solid #0097A7',
-                bgcolor: '#FFFFFF',
+                border: `2px solid ${ed.teal}`,
+                bgcolor: ed.card,
               }}
             >
               <CardContent sx={{ p: 3.5 }}>
                 <Stack direction="row" spacing={1.5} alignItems="center" mb={2}>
-                  <FactCheckIcon sx={{ color: '#0097A7', fontSize: 32 }} />
+                  <FactCheckIcon sx={{ color: ed.tealText, fontSize: 32 }} />
                   <Box>
-                    <Typography variant="overline" color="#0097A7" fontWeight={800}>
+                    <Typography variant="overline" color={ed.tealText} fontWeight={800}>
                       Etapa 1
                     </Typography>
                     <Typography
@@ -282,21 +285,21 @@ export const Metodologia: React.FC = () => {
                       sx={{
                         fontFamily: '"Newsreader", Georgia, serif',
                         fontWeight: 700,
-                        color: '#3F2B12',
+                        color: ed.heading,
                       }}
                     >
                       Correção I — Plano de Texto
                     </Typography>
                   </Box>
                 </Stack>
-                <Divider sx={{ mb: 2, borderColor: '#E6DDD0' }} />
-                <Typography variant="body2" color="#5C5248" paragraph sx={{ lineHeight: 1.75 }}>
+                <Divider sx={{ mb: 2, borderColor: ed.borderSoft }} />
+                <Typography variant="body2" color={ed.muted} paragraph sx={{ lineHeight: 1.75 }}>
                   O professor analisa os campos da Ficha de Planejamento
                   (palavras-chave, tese, argumentos e proposta de intervenção),
                   adiciona comentários direcionados por categoria e emite um{' '}
                   <strong>Relatório Preliminar</strong>.
                 </Typography>
-                <Typography variant="body2" color="#5C5248" sx={{ lineHeight: 1.75 }}>
+                <Typography variant="body2" color={ed.muted} sx={{ lineHeight: 1.75 }}>
                   Com o plano aprovado e comentado, o estudante avança para a
                   escrita com segurança estrutural.
                 </Typography>
@@ -310,15 +313,15 @@ export const Metodologia: React.FC = () => {
               sx={{
                 height: '100%',
                 borderRadius: 3,
-                border: '2px solid #D9A404',
-                bgcolor: '#FFFFFF',
+                border: `2px solid ${ed.goldText}`,
+                bgcolor: ed.card,
               }}
             >
               <CardContent sx={{ p: 3.5 }}>
                 <Stack direction="row" spacing={1.5} alignItems="center" mb={2}>
-                  <RateReviewIcon sx={{ color: '#D9A404', fontSize: 32 }} />
+                  <RateReviewIcon sx={{ color: ed.goldText, fontSize: 32 }} />
                   <Box>
-                    <Typography variant="overline" color="#D9A404" fontWeight={800}>
+                    <Typography variant="overline" color={ed.goldText} fontWeight={800}>
                       Etapa 2
                     </Typography>
                     <Typography
@@ -326,21 +329,21 @@ export const Metodologia: React.FC = () => {
                       sx={{
                         fontFamily: '"Newsreader", Georgia, serif',
                         fontWeight: 700,
-                        color: '#3F2B12',
+                        color: ed.heading,
                       }}
                     >
                       Correção II — Produção Textual
                     </Typography>
                   </Box>
                 </Stack>
-                <Divider sx={{ mb: 2, borderColor: '#E6DDD0' }} />
-                <Typography variant="body2" color="#5C5248" paragraph sx={{ lineHeight: 1.75 }}>
+                <Divider sx={{ mb: 2, borderColor: ed.borderSoft }} />
+                <Typography variant="body2" color={ed.muted} paragraph sx={{ lineHeight: 1.75 }}>
                   Sobre a redação finalizada, o docente marca trechos específicos,
                   classifica apontamentos (Coesão e Coerência, Argumentação,
                   Norma Culta, Proposta de Intervenção, Estrutura ou Elogio) e
                   registra o <strong>Relatório Final</strong> com nota estimada.
                 </Typography>
-                <Typography variant="body2" color="#5C5248" sx={{ lineHeight: 1.75 }}>
+                <Typography variant="body2" color={ed.muted} sx={{ lineHeight: 1.75 }}>
                   O estudante também conta com métricas instantâneas de palavras,
                   parágrafos, repetição lexical e alertas mecânicos.
                 </Typography>
@@ -355,9 +358,9 @@ export const Metodologia: React.FC = () => {
           sx={{
             p: { xs: 3, md: 4 },
             borderRadius: 3,
-            bgcolor: '#3F2B12',
-            color: '#FBF9F5',
-            border: '1px solid #D5BDA7',
+            bgcolor: ed.espresso,
+            color: ed.espressoText,
+            border: `1px solid ${ed.border}`,
             display: 'flex',
             flexDirection: { xs: 'column', md: 'row' },
             alignItems: { xs: 'flex-start', md: 'center' },

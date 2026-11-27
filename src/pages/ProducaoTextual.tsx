@@ -31,6 +31,7 @@ import { useNavigate } from 'react-router-dom';
 import { FichaStatus } from '../shared/types/models';
 import { useAuthContext } from '../shared/contexts/AuthContext';
 import { useFichaPlanejamento } from '../shared/contexts/FichaPlanejamentoContext';
+import { useEditorialPalette } from '../shared/themes';
 import { plumbumService } from '../shared/services/api/plumbumService';
 import { GENEROS_CONFIG } from '../shared/utils/fichaValidation';
 import { analyzeText } from '../shared/utils/textAnalyzer';
@@ -165,7 +166,7 @@ const OcrModal: React.FC<OcrModalProps> = ({
                 borderColor: 'divider',
                 display: 'flex',
                 justifyContent: 'center',
-                bgcolor: '#FAFAFA',
+                bgcolor: 'background.default',
                 p: 1,
               }}
             >
@@ -229,6 +230,7 @@ export const ProducaoTextual: React.FC = () => {
   const navigate = useNavigate();
   const { user, refreshUser } = useAuthContext();
   const { ficha, saveNow } = useFichaPlanejamento();
+  const ed = useEditorialPalette();
 
   const [idTxt, setIdTxt] = useState<number | undefined>(undefined);
   const [titulo, setTitulo] = useState<string>('');
@@ -436,12 +438,12 @@ export const ProducaoTextual: React.FC = () => {
         <Paper
           elevation={0}
           sx={{
-            bgcolor: '#3F2B12',
-            color: '#FBF9F5',
+            bgcolor: ed.espresso,
+            color: ed.espressoText,
             borderRadius: 2,
             px: { xs: 2, sm: 2.5 },
             py: 1.5,
-            border: '1px solid #3F2B12',
+            border: `1px solid ${ed.espressoBorder}`,
           }}
         >
           <Stack
@@ -578,8 +580,8 @@ export const ProducaoTextual: React.FC = () => {
                 value={titulo}
                 onChange={(e) => handleTituloChange(e.target.value)}
                 sx={{
-                  bgcolor: '#FFFDF9',
-                  '& .MuiOutlinedInput-notchedOutline': { borderColor: '#D5BDA7' },
+                  bgcolor: ed.surface,
+                  '& .MuiOutlinedInput-notchedOutline': { borderColor: ed.border },
                 }}
               />
 
@@ -591,7 +593,7 @@ export const ProducaoTextual: React.FC = () => {
                   p: { xs: 2, sm: 3 },
                   pl: { xs: 2.5, sm: 4 },
                   borderRadius: 2,
-                  border: '1px solid #D5BDA7',
+                  border: `1px solid ${ed.border}`,
                 }}
               >
                 <TextField
@@ -609,7 +611,7 @@ export const ProducaoTextual: React.FC = () => {
                       fontFamily: "'Newsreader', Georgia, serif",
                       fontSize: '1.05rem',
                       fontWeight: 700,
-                      color: '#3F2B12',
+                      color: ed.heading,
                       mb: 1,
                     },
                   }}
@@ -619,7 +621,7 @@ export const ProducaoTextual: React.FC = () => {
                       fontSize: '1.05rem',
                       lineHeight: '36px',
                       bgcolor: 'transparent',
-                      color: '#231F1A',
+                      color: ed.ink,
                       pt: 1,
                     },
                   }}
@@ -632,15 +634,15 @@ export const ProducaoTextual: React.FC = () => {
                 sx={{
                   p: 2,
                   borderRadius: 2,
-                  bgcolor: '#F5EFE6',
-                  border: '1px solid #D5BDA7',
+                  bgcolor: ed.parchment,
+                  border: `1px solid ${ed.border}`,
                 }}
               >
                 <Typography
                   variant="subtitle2"
                   fontWeight={700}
                   gutterBottom
-                  sx={{ fontFamily: "'Newsreader', Georgia, serif", color: '#3F2B12' }}
+                  sx={{ fontFamily: "'Newsreader', Georgia, serif", color: ed.heading }}
                 >
                   Métricas em Tempo Real
                 </Typography>
@@ -659,8 +661,8 @@ export const ProducaoTextual: React.FC = () => {
                         sx={{
                           p: 1,
                           textAlign: 'center',
-                          bgcolor: '#FFFDF9',
-                          border: '1px solid #D5BDA7',
+                          bgcolor: ed.surface,
+                          border: `1px solid ${ed.border}`,
                           borderRadius: 1.5,
                         }}
                       >
@@ -669,7 +671,7 @@ export const ProducaoTextual: React.FC = () => {
                           fontWeight={700}
                           sx={{
                             fontFamily: "'JetBrains Mono', monospace",
-                            color: '#3F2B12',
+                            color: ed.heading,
                           }}
                         >
                           {m.value}
@@ -684,11 +686,11 @@ export const ProducaoTextual: React.FC = () => {
 
                 {(metrics.verbosRepetidos.length > 0 || metrics.palavrasRepetidas.length > 0) && (
                   <Box sx={{ mt: 2 }}>
-                    <Divider sx={{ mb: 1.5, borderColor: '#D5BDA7' }} />
+                    <Divider sx={{ mb: 1.5, borderColor: ed.border }} />
                     <Grid container spacing={2}>
                       {metrics.verbosRepetidos.length > 0 && (
                         <Grid item xs={12} sm={6}>
-                          <Typography variant="caption" fontWeight={700} color="#5D4933">
+                          <Typography variant="caption" fontWeight={700} color={ed.mutedAlt}>
                             Verbos repetidos (3+ vezes):
                           </Typography>
                           <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap sx={{ mt: 0.5 }}>
@@ -699,7 +701,7 @@ export const ProducaoTextual: React.FC = () => {
                                 label={`${v.verbo} (${v.count}x)`}
                                 color="warning"
                                 variant="outlined"
-                                sx={{ fontFamily: "'JetBrains Mono', monospace", bgcolor: '#FFFDF9' }}
+                                sx={{ fontFamily: "'JetBrains Mono', monospace", bgcolor: ed.surface }}
                               />
                             ))}
                           </Stack>
@@ -707,7 +709,7 @@ export const ProducaoTextual: React.FC = () => {
                       )}
                       {metrics.palavrasRepetidas.length > 0 && (
                         <Grid item xs={12} sm={6}>
-                          <Typography variant="caption" fontWeight={700} color="#5D4933">
+                          <Typography variant="caption" fontWeight={700} color={ed.mutedAlt}>
                             Palavras repetidas (4+ vezes):
                           </Typography>
                           <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap sx={{ mt: 0.5 }}>
@@ -718,7 +720,7 @@ export const ProducaoTextual: React.FC = () => {
                                 label={`${p.palavra} (${p.count}x)`}
                                 color="info"
                                 variant="outlined"
-                                sx={{ fontFamily: "'JetBrains Mono', monospace", bgcolor: '#FFFDF9' }}
+                                sx={{ fontFamily: "'JetBrains Mono', monospace", bgcolor: ed.surface }}
                               />
                             ))}
                           </Stack>
@@ -735,8 +737,8 @@ export const ProducaoTextual: React.FC = () => {
                 sx={{
                   p: 2,
                   borderRadius: 2,
-                  bgcolor: '#FFFDF9',
-                  border: '1px solid #D5BDA7',
+                  bgcolor: ed.surface,
+                  border: `1px solid ${ed.border}`,
                 }}
               >
                 <Stack
@@ -748,11 +750,11 @@ export const ProducaoTextual: React.FC = () => {
                   sx={{ mb: 1.5 }}
                 >
                   <Stack direction="row" spacing={1} alignItems="center">
-                    <AutoFixHighIcon sx={{ color: '#0097A7' }} fontSize="small" />
+                    <AutoFixHighIcon sx={{ color: ed.tealText }} fontSize="small" />
                     <Typography
                       variant="subtitle2"
                       fontWeight={700}
-                      sx={{ fontFamily: "'Newsreader', Georgia, serif", color: '#3F2B12' }}
+                      sx={{ fontFamily: "'Newsreader', Georgia, serif", color: ed.heading }}
                     >
                       Correção Mecânica Automática ({metrics.alertasMecanicos.length} alerta(s))
                     </Typography>
@@ -781,7 +783,7 @@ export const ProducaoTextual: React.FC = () => {
                   <Alert
                     severity="success"
                     icon={<CheckCircleIcon />}
-                    sx={{ bgcolor: '#F5EFE6', border: '1px solid #D5BDA7', color: '#231F1A' }}
+                    sx={{ bgcolor: ed.parchment, border: `1px solid ${ed.border}`, color: ed.ink }}
                   >
                     Nenhum desvio mecânico detectado até o momento.
                   </Alert>
@@ -834,8 +836,8 @@ export const ProducaoTextual: React.FC = () => {
                 sx={{
                   p: 2.5,
                   borderRadius: 2,
-                  bgcolor: '#F5EFE6',
-                  border: '1px solid #D5BDA7',
+                  bgcolor: ed.parchment,
+                  border: `1px solid ${ed.border}`,
                 }}
               >
                 <Stack
@@ -847,7 +849,7 @@ export const ProducaoTextual: React.FC = () => {
                   <Typography
                     variant="subtitle1"
                     fontWeight={800}
-                    sx={{ fontFamily: "'Newsreader', Georgia, serif", color: '#3F2B12' }}
+                    sx={{ fontFamily: "'Newsreader', Georgia, serif", color: ed.heading }}
                   >
                     MEU PLANEJAMENTO
                   </Typography>
@@ -858,36 +860,36 @@ export const ProducaoTextual: React.FC = () => {
                     sx={{
                       textTransform: 'none',
                       fontWeight: 600,
-                      color: '#0097A7',
+                      color: ed.tealText,
                     }}
                   >
                     Revisar plano
                   </Button>
                 </Stack>
 
-                <Divider sx={{ mb: 2, borderColor: '#D5BDA7' }} />
+                <Divider sx={{ mb: 2, borderColor: ed.border }} />
 
                 <Stack spacing={1.75}>
                   <Box>
-                    <Typography variant="caption" color="#5D4933" fontWeight={700}>
+                    <Typography variant="caption" color={ed.mutedAlt} fontWeight={700}>
                       Assunto & Gênero
                     </Typography>
-                    <Typography variant="body2" color="#231F1A">
+                    <Typography variant="body2" color={ed.ink}>
                       <strong>{ficha.fp_assunto || 'Não definido'}</strong> — {generoConfig.label}
                     </Typography>
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" color="#5D4933" fontWeight={700}>
+                    <Typography variant="caption" color={ed.mutedAlt} fontWeight={700}>
                       Tema
                     </Typography>
-                    <Typography variant="body2" color="#231F1A">
+                    <Typography variant="body2" color={ed.ink}>
                       {temaAtual || 'Nenhum tema selecionado'}
                     </Typography>
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" color="#5D4933" fontWeight={700}>
+                    <Typography variant="caption" color={ed.mutedAlt} fontWeight={700}>
                       Palavras-Chave
                     </Typography>
                     <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap sx={{ mt: 0.5 }}>
@@ -900,9 +902,9 @@ export const ProducaoTextual: React.FC = () => {
                             label={pc}
                             variant="outlined"
                             sx={{
-                              bgcolor: '#FFFDF9',
-                              borderColor: '#0097A7',
-                              color: '#007C8A',
+                              bgcolor: ed.surface,
+                              borderColor: ed.teal,
+                              color: ed.tealText,
                               fontWeight: 600,
                             }}
                           />
@@ -916,62 +918,62 @@ export const ProducaoTextual: React.FC = () => {
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" color="#5D4933" fontWeight={700}>
+                    <Typography variant="caption" color={ed.mutedAlt} fontWeight={700}>
                       Tese
                     </Typography>
-                    <Typography variant="body2" color="#231F1A" sx={{ whiteSpace: 'pre-line' }}>
+                    <Typography variant="body2" color={ed.ink} sx={{ whiteSpace: 'pre-line' }}>
                       {ficha.fp_tese || 'Não definida'}
                     </Typography>
                   </Box>
 
                   <Box>
-                    <Typography variant="caption" color="#5D4933" fontWeight={700}>
+                    <Typography variant="caption" color={ed.mutedAlt} fontWeight={700}>
                       Argumentos
                     </Typography>
-                    <Typography variant="body2" color="#231F1A" sx={{ whiteSpace: 'pre-line' }}>
+                    <Typography variant="body2" color={ed.ink} sx={{ whiteSpace: 'pre-line' }}>
                       {ficha.fp_argumentos || 'Não definidos'}
                     </Typography>
                   </Box>
 
                   {ficha.fp_ideias_soltas.trim() && (
                     <Box>
-                      <Typography variant="caption" color="#5D4933" fontWeight={700}>
+                      <Typography variant="caption" color={ed.mutedAlt} fontWeight={700}>
                         Ideias e Repertórios
                       </Typography>
-                      <Typography variant="body2" color="#231F1A" sx={{ whiteSpace: 'pre-line' }}>
+                      <Typography variant="body2" color={ed.ink} sx={{ whiteSpace: 'pre-line' }}>
                         {ficha.fp_ideias_soltas}
                       </Typography>
                     </Box>
                   )}
 
                   <Box>
-                    <Typography variant="caption" color="#5D4933" fontWeight={700}>
+                    <Typography variant="caption" color={ed.mutedAlt} fontWeight={700}>
                       Proposta de Intervenção / Desfecho
                     </Typography>
-                    <Typography variant="body2" color="#231F1A">
+                    <Typography variant="body2" color={ed.ink}>
                       <strong>O quê:</strong> {ficha.proposta_intervencao.pi_que || '—'}
                     </Typography>
-                    <Typography variant="body2" color="#231F1A">
+                    <Typography variant="body2" color={ed.ink}>
                       <strong>Quem:</strong> {ficha.proposta_intervencao.pi_quem || '—'}
                     </Typography>
-                    <Typography variant="body2" color="#231F1A">
+                    <Typography variant="body2" color={ed.ink}>
                       <strong>Como:</strong> {ficha.proposta_intervencao.pi_como || '—'}
                     </Typography>
-                    <Typography variant="body2" color="#231F1A">
+                    <Typography variant="body2" color={ed.ink}>
                       <strong>Onde:</strong> {ficha.proposta_intervencao.pi_onde || '—'}
                     </Typography>
-                    <Typography variant="body2" color="#231F1A">
+                    <Typography variant="body2" color={ed.ink}>
                       <strong>Objetivo:</strong> {ficha.proposta_intervencao.pi_obj || '—'}
                     </Typography>
                   </Box>
 
-                  <Divider sx={{ borderColor: '#D5BDA7' }} />
+                  <Divider sx={{ borderColor: ed.border }} />
 
                   {/* Clickable Banco de Conectivos */}
                   <Box>
                     <Typography
                       variant="caption"
-                      color="#3F2B12"
+                      color={ed.heading}
                       fontWeight={700}
                       display="block"
                       sx={{ mb: 0.75 }}
@@ -987,9 +989,9 @@ export const ProducaoTextual: React.FC = () => {
                           label={conectivo}
                           onClick={() => handleAppendConnective(conectivo)}
                           sx={{
-                            bgcolor: '#FFFDF9',
-                            border: '1px solid #D5BDA7',
-                            color: '#3F2B12',
+                            bgcolor: ed.surface,
+                            border: `1px solid ${ed.border}`,
+                            color: ed.heading,
                             fontWeight: 600,
                             '&:hover': {
                               bgcolor: '#FBC02D',

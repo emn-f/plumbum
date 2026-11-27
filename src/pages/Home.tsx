@@ -16,12 +16,12 @@ import EditNoteIcon from '@mui/icons-material/EditNote';
 import FactCheckIcon from '@mui/icons-material/FactCheck';
 import EmojiEventsIcon from '@mui/icons-material/EmojiEvents';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import AutoStoriesIcon from '@mui/icons-material/AutoStories';
 import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutline';
 import { Link as RouterLink } from 'react-router-dom';
 import { Navbar } from '../shared/components/Navbar';
 import { Rodape } from '../shared/components/Rodape';
 import { useAuthContext } from '../shared/contexts';
+import { useEditorialPalette } from '../shared/themes';
 import backgroundHome from '../shared/components/imgs/backgroundHome.png';
 
 const METHODOLOGY_STEPS = [
@@ -50,10 +50,11 @@ const METHODOLOGY_STEPS = [
 
 export const Home: React.FC = () => {
   const { isAuthenticated, user } = useAuthContext();
+  const ed = useEditorialPalette();
   const portalPath = user?.user_tipo === 'P' ? '/login/prof' : '/new';
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#FBF9F5' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: ed.bg }}>
       <Navbar />
 
       {/* Editorial Hero Section */}
@@ -71,18 +72,6 @@ export const Home: React.FC = () => {
         <Container maxWidth="lg">
           <Grid container spacing={5} alignItems="center">
             <Grid item xs={12} md={7}>
-              <Chip
-                icon={<AutoStoriesIcon sx={{ color: '#FBC02D !important', fontSize: 18 }} />}
-                label="IFBA • Grupo de Pesquisa Mosaico"
-                sx={{
-                  bgcolor: 'rgba(251, 192, 45, 0.14)',
-                  color: '#FBC02D',
-                  border: '1px solid rgba(251, 192, 45, 0.35)',
-                  fontWeight: 700,
-                  mb: 2.5,
-                }}
-              />
-
               <Typography
                 variant="h1"
                 sx={{
@@ -179,11 +168,11 @@ export const Home: React.FC = () => {
               <Paper
                 elevation={0}
                 sx={{
-                  bgcolor: '#FBF9F5',
-                  color: '#231F1A',
+                  bgcolor: ed.bg,
+                  color: ed.ink,
                   borderRadius: 3,
-                  border: '1px solid #D5BDA7',
-                  boxShadow: '0 22px 48px rgba(27, 22, 16, 0.42)',
+                  border: `1px solid ${ed.border}`,
+                  boxShadow: ed.shadowHeroCard,
                   overflow: 'hidden',
                 }}
               >
@@ -191,8 +180,8 @@ export const Home: React.FC = () => {
                   sx={{
                     px: 2.5,
                     py: 1.5,
-                    bgcolor: '#F5EFE6',
-                    borderBottom: '1px solid #D5BDA7',
+                    bgcolor: ed.parchment,
+                    borderBottom: `1px solid ${ed.border}`,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
@@ -203,7 +192,7 @@ export const Home: React.FC = () => {
                     sx={{
                       fontFamily: '"Newsreader", Georgia, serif',
                       fontWeight: 700,
-                      color: '#3F2B12',
+                      color: ed.heading,
                     }}
                   >
                     Caderno de Planejamento · Passo 5/10
@@ -221,7 +210,7 @@ export const Home: React.FC = () => {
                 </Box>
 
                 <Box sx={{ p: 3 }}>
-                  <Typography variant="overline" sx={{ color: '#5C5248', fontWeight: 700 }}>
+                  <Typography variant="overline" sx={{ color: ed.muted, fontWeight: 700 }}>
                     Tema em foco
                   </Typography>
                   <Typography
@@ -229,7 +218,7 @@ export const Home: React.FC = () => {
                     sx={{
                       fontFamily: '"Newsreader", Georgia, serif',
                       fontWeight: 700,
-                      color: '#3F2B12',
+                      color: ed.heading,
                       mb: 2,
                     }}
                   >
@@ -241,14 +230,14 @@ export const Home: React.FC = () => {
                       sx={{
                         p: 1.5,
                         borderRadius: 2,
-                        bgcolor: '#F5EFE6',
-                        borderLeft: '3px solid #FBC02D',
+                        bgcolor: ed.parchment,
+                        borderLeft: `3px solid ${ed.gold}`,
                       }}
                     >
-                      <Typography variant="caption" fontWeight={700} color="#3F2B12" display="block">
+                      <Typography variant="caption" fontWeight={700} color={ed.heading} display="block">
                         Tese formulada
                       </Typography>
-                      <Typography variant="body2" color="#5C5248">
+                      <Typography variant="body2" color={ed.muted}>
                         A formação crítica para leitura de mídias exige integração curricular e formação docente contínua.
                       </Typography>
                     </Box>
@@ -260,9 +249,9 @@ export const Home: React.FC = () => {
                           label={kw}
                           size="small"
                           sx={{
-                            bgcolor: '#FFFFFF',
-                            border: '1px solid #D5BDA7',
-                            color: '#3F2B12',
+                            bgcolor: ed.card,
+                            border: `1px solid ${ed.border}`,
+                            color: ed.heading,
                             fontWeight: 600,
                           }}
                         />
@@ -270,16 +259,16 @@ export const Home: React.FC = () => {
                     </Stack>
                   </Stack>
 
-                  <Divider sx={{ borderColor: '#E6DDD0', mb: 1.5 }} />
+                  <Divider sx={{ borderColor: ed.borderSoft, mb: 1.5 }} />
 
                   <Stack direction="row" alignItems="center" justifyContent="space-between">
                     <Stack direction="row" spacing={0.75} alignItems="center">
-                      <CheckCircleOutlineIcon sx={{ fontSize: 18, color: '#0097A7' }} />
-                      <Typography variant="caption" fontWeight={600} color="#0097A7">
+                      <CheckCircleOutlineIcon sx={{ fontSize: 18, color: ed.tealText }} />
+                      <Typography variant="caption" fontWeight={600} color={ed.tealText}>
                         Plano validado antes da escrita
                       </Typography>
                     </Stack>
-                    <Typography variant="caption" fontWeight={700} color="#5C5248">
+                    <Typography variant="caption" fontWeight={700} color={ed.muted}>
                       Cabral (2013)
                     </Typography>
                   </Stack>
@@ -295,7 +284,7 @@ export const Home: React.FC = () => {
         <Box textAlign="center" maxWidth={680} mx="auto" mb={5}>
           <Typography
             variant="overline"
-            sx={{ color: '#0097A7', fontWeight: 700, letterSpacing: '0.1em' }}
+            sx={{ color: ed.tealText, fontWeight: 700, letterSpacing: '0.1em' }}
           >
             Como o Plumbum funciona
           </Typography>
@@ -304,14 +293,14 @@ export const Home: React.FC = () => {
             sx={{
               fontFamily: '"Newsreader", Georgia, serif',
               fontWeight: 700,
-              color: '#3F2B12',
+              color: ed.heading,
               mt: 0.5,
               mb: 1.5,
             }}
           >
             Do planejamento à versão final
           </Typography>
-          <Typography variant="body1" color="#5C5248" sx={{ lineHeight: 1.7 }}>
+          <Typography variant="body1" color={ed.muted} sx={{ lineHeight: 1.7 }}>
             Um percurso didático claro que une a metodologia do plano de texto ao acompanhamento docente.
           </Typography>
         </Box>
@@ -324,24 +313,26 @@ export const Home: React.FC = () => {
                 sx={{
                   height: '100%',
                   borderRadius: 3,
-                  border: '1px solid #D5BDA7',
-                  bgcolor: '#F5EFE6',
+                  border: `1px solid ${ed.border}`,
+                  bgcolor: ed.parchment,
                   transition: 'transform 0.15s ease, box-shadow 0.15s ease',
                   '&:hover': {
                     transform: 'translateY(-3px)',
-                    boxShadow: '0 10px 28px rgba(63, 43, 18, 0.08)',
+                    boxShadow: ed.shadowCard,
                   },
                 }}
               >
                 <CardContent sx={{ p: 3.5 }}>
                   <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
-                    <Box>{item.icon}</Box>
+                    <Box sx={{ '& svg': { color: item.step === '03' ? `${ed.heading} !important` : undefined } }}>
+                      {item.icon}
+                    </Box>
                     <Typography
                       variant="h5"
                       sx={{
                         fontFamily: '"Newsreader", Georgia, serif',
                         fontWeight: 700,
-                        color: '#D5BDA7',
+                        color: ed.border,
                       }}
                     >
                       {item.step}
@@ -352,13 +343,13 @@ export const Home: React.FC = () => {
                     sx={{
                       fontFamily: '"Newsreader", Georgia, serif',
                       fontWeight: 700,
-                      color: '#3F2B12',
+                      color: ed.heading,
                       mb: 1,
                     }}
                   >
                     {item.title}
                   </Typography>
-                  <Typography variant="body2" color="#5C5248" sx={{ lineHeight: 1.7 }}>
+                  <Typography variant="body2" color={ed.muted} sx={{ lineHeight: 1.7 }}>
                     {item.description}
                   </Typography>
                 </CardContent>
@@ -368,7 +359,7 @@ export const Home: React.FC = () => {
         </Grid>
 
         <Box textAlign="center" mt={6}>
-          <Typography variant="body1" color="#5C5248" mb={2}>
+          <Typography variant="body1" color={ed.muted} mb={2}>
             Quer saber mais sobre a pesquisa no IFBA – Campus Camaçari?
           </Typography>
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center">
@@ -379,9 +370,9 @@ export const Home: React.FC = () => {
               sx={{
                 textTransform: 'none',
                 fontWeight: 600,
-                borderColor: '#D5BDA7',
-                color: '#3F2B12',
-                '&:hover': { borderColor: '#3F2B12', bgcolor: '#F5EFE6' },
+                borderColor: ed.border,
+                color: ed.heading,
+                '&:hover': { borderColor: ed.heading, bgcolor: ed.parchment },
               }}
             >
               Sobre o Grupo Mosaico

@@ -40,6 +40,7 @@ import { Navbar } from '../shared/components/Navbar';
 import { Rodape } from '../shared/components/Rodape';
 import { AnalyticsDashboard } from '../shared/components/AnalyticsDashboard';
 import { useAuthContext } from '../shared/contexts';
+import { useEditorialPalette } from '../shared/themes';
 import { plumbumService } from '../shared/services/api/plumbumService';
 import {
   EnsinoTipo,
@@ -73,6 +74,7 @@ const GENEROS: Array<{ value: GeneroTextual; label: string }> = [
 export const PortalProfessor: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuthContext();
+  const ed = useEditorialPalette();
 
   const [activeTab, setActiveTab] = useState<ProfTab>('textos');
   const [filterStatus, setFilterStatus] = useState<CorrecaoFilter>('todos');
@@ -240,7 +242,7 @@ export const PortalProfessor: React.FC = () => {
   };
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#FBF9F5' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: ed.bg }}>
       <Navbar />
 
       <Container maxWidth="lg" sx={{ flex: 1, py: 4 }}>
@@ -250,9 +252,9 @@ export const PortalProfessor: React.FC = () => {
           sx={{
             p: { xs: 2.5, md: 3.5 },
             mb: 3,
-            bgcolor: '#3F2B12',
-            color: '#FBF9F5',
-            border: '1px solid #5A3E1B',
+            bgcolor: ed.espresso,
+            color: ed.espressoText,
+            border: `1px solid ${ed.espressoBorder}`,
             borderRadius: 3,
           }}
         >
@@ -307,17 +309,17 @@ export const PortalProfessor: React.FC = () => {
 
         <Paper
           variant="outlined"
-          sx={{ mb: 3, bgcolor: '#F5EFE6', borderColor: '#D5BDA7' }}
+          sx={{ mb: 3, bgcolor: ed.parchment, borderColor: ed.border }}
         >
           <Tabs
             value={activeTab}
             onChange={(_e, val: ProfTab) => setActiveTab(val)}
             variant="scrollable"
             scrollButtons="auto"
-            TabIndicatorProps={{ sx: { bgcolor: '#0097A7', height: 3 } }}
+            TabIndicatorProps={{ sx: { bgcolor: ed.teal, height: 3 } }}
             sx={{
-              '& .MuiTab-root': { color: '#5C5248', fontWeight: 600 },
-              '& .Mui-selected': { color: '#3F2B12', fontWeight: 700 },
+              '& .MuiTab-root': { color: ed.muted, fontWeight: 600 },
+              '& .Mui-selected': { color: ed.heading, fontWeight: 700 },
             }}
           >
             <Tab value="textos" label="Textos & Planos" />
@@ -331,7 +333,7 @@ export const PortalProfessor: React.FC = () => {
 
         {loading && activeTab !== 'analytics' ? (
           <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
-            <CircularProgress sx={{ color: '#0097A7' }} />
+            <CircularProgress sx={{ color: ed.teal }} />
           </Box>
         ) : (
           <>
@@ -344,9 +346,9 @@ export const PortalProfessor: React.FC = () => {
                     clickable
                     onClick={() => setFilterStatus('todos')}
                     sx={{
-                      bgcolor: filterStatus === 'todos' ? '#3F2B12' : '#F5EFE6',
-                      color: filterStatus === 'todos' ? '#FBF9F5' : '#3F2B12',
-                      border: '1px solid #D5BDA7',
+                      bgcolor: filterStatus === 'todos' ? ed.espresso : ed.parchment,
+                      color: filterStatus === 'todos' ? ed.espressoText : ed.heading,
+                      border: `1px solid ${ed.border}`,
                       fontWeight: 600,
                     }}
                   />
@@ -357,7 +359,7 @@ export const PortalProfessor: React.FC = () => {
                     clickable
                     onClick={() => setFilterStatus('corrigido')}
                     sx={{
-                      borderColor: '#D5BDA7',
+                      borderColor: ed.border,
                       fontWeight: 600,
                     }}
                   />
@@ -368,7 +370,7 @@ export const PortalProfessor: React.FC = () => {
                     clickable
                     onClick={() => setFilterStatus('aguardando')}
                     sx={{
-                      borderColor: '#D5BDA7',
+                      borderColor: ed.border,
                       fontWeight: 600,
                     }}
                   />
@@ -397,12 +399,12 @@ export const PortalProfessor: React.FC = () => {
                               height: '100%',
                               display: 'flex',
                               flexDirection: 'column',
-                              bgcolor: '#FFFFFF',
-                              borderColor: '#D5BDA7',
+                              bgcolor: ed.card,
+                              borderColor: ed.border,
                               transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
                               '&:hover': {
-                                borderColor: '#0097A7',
-                                boxShadow: '0 6px 22px rgba(63, 43, 18, 0.08)',
+                                borderColor: ed.teal,
+                                boxShadow: ed.shadowCard,
                               },
                             }}
                           >
@@ -422,7 +424,7 @@ export const PortalProfessor: React.FC = () => {
                                 variant="h6"
                                 fontWeight={700}
                                 gutterBottom
-                                sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12' }}
+                                sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading }}
                               >
                                 {titulo}
                               </Typography>
@@ -453,8 +455,8 @@ export const PortalProfessor: React.FC = () => {
                               sx={{
                                 px: 2,
                                 py: 1.5,
-                                bgcolor: '#F5EFE6',
-                                borderTop: '1px solid #E6DDD0',
+                                bgcolor: ed.parchment,
+                                borderTop: `1px solid ${ed.borderSoft}`,
                               }}
                             >
                               <Button
@@ -504,10 +506,10 @@ export const PortalProfessor: React.FC = () => {
                     onClick={() => setVincularDialogOpen(true)}
                     disabled={turmas.length === 0 || estudantes.length === 0}
                     sx={{
-                      color: '#3F2B12',
-                      borderColor: '#D5BDA7',
-                      bgcolor: '#F5EFE6',
-                      '&:hover': { borderColor: '#0097A7', bgcolor: '#FFFFFF' },
+                      color: ed.heading,
+                      borderColor: ed.border,
+                      bgcolor: ed.parchment,
+                      '&:hover': { borderColor: ed.teal, bgcolor: ed.card },
                     }}
                   >
                     Vincular Estudante
@@ -519,14 +521,14 @@ export const PortalProfessor: React.FC = () => {
                     <Grid item xs={12} md={6} key={turma.id_turma}>
                       <Card
                         variant="outlined"
-                        sx={{ bgcolor: '#FFFFFF', borderColor: '#D5BDA7', height: '100%' }}
+                        sx={{ bgcolor: ed.card, borderColor: ed.border, height: '100%' }}
                       >
                         <CardContent>
                           <Stack direction="row" justifyContent="space-between" alignItems="center" mb={1}>
                             <Typography
                               variant="h6"
                               fontWeight={700}
-                              sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12' }}
+                              sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading }}
                             >
                               {turma.turma_nome}
                             </Typography>
@@ -534,7 +536,7 @@ export const PortalProfessor: React.FC = () => {
                               size="small"
                               label={`${turma.estudantes_ids.length} aluno(s)`}
                               variant="outlined"
-                              sx={{ borderColor: '#0097A7', color: '#006978', fontWeight: 600 }}
+                              sx={{ borderColor: ed.teal, color: ed.tealText, fontWeight: 600 }}
                             />
                           </Stack>
                           <Typography variant="body2" color="text.secondary">
@@ -547,10 +549,10 @@ export const PortalProfessor: React.FC = () => {
                               color="text.secondary"
                               mt={1.25}
                               sx={{
-                                bgcolor: '#F5EFE6',
+                                bgcolor: ed.parchment,
                                 p: 1,
                                 borderRadius: 1.5,
-                                border: '1px solid #E6DDD0',
+                                border: `1px solid ${ed.borderSoft}`,
                               }}
                             >
                               Obs: {turma.turma_obs}
@@ -588,7 +590,7 @@ export const PortalProfessor: React.FC = () => {
                     <Grid item xs={12} md={6} key={tema.id_tema}>
                       <Card
                         variant="outlined"
-                        sx={{ height: '100%', bgcolor: '#FFFFFF', borderColor: '#D5BDA7' }}
+                        sx={{ height: '100%', bgcolor: ed.card, borderColor: ed.border }}
                       >
                         <CardContent>
                           <Stack direction="row" spacing={1} mb={1.25}>
@@ -596,9 +598,9 @@ export const PortalProfessor: React.FC = () => {
                               size="small"
                               label={tema.escopo === 'plataforma' ? 'Plataforma' : `Turma #${tema.turma_id}`}
                               sx={{
-                                bgcolor: tema.escopo === 'plataforma' ? '#F5EFE6' : '#E0F7FA',
-                                color: tema.escopo === 'plataforma' ? '#3F2B12' : '#006978',
-                                border: '1px solid #D5BDA7',
+                                bgcolor: tema.escopo === 'plataforma' ? ed.parchment : ed.infoSoftBg,
+                                color: tema.escopo === 'plataforma' ? ed.heading : ed.infoSoftText,
+                                border: `1px solid ${ed.border}`,
                                 fontWeight: 600,
                               }}
                             />
@@ -606,14 +608,14 @@ export const PortalProfessor: React.FC = () => {
                               size="small"
                               variant="outlined"
                               label={tema.genero_textual}
-                              sx={{ borderColor: '#D5BDA7' }}
+                              sx={{ borderColor: ed.border }}
                             />
                           </Stack>
                           <Typography
                             variant="subtitle1"
                             fontWeight={700}
                             gutterBottom
-                            sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12', fontSize: '1.1rem' }}
+                            sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading, fontSize: '1.1rem' }}
                           >
                             {tema.tema}
                           </Typography>
@@ -636,17 +638,17 @@ export const PortalProfessor: React.FC = () => {
               <TableContainer
                 component={Paper}
                 variant="outlined"
-                sx={{ bgcolor: '#FFFFFF', borderColor: '#D5BDA7' }}
+                sx={{ bgcolor: ed.card, borderColor: ed.border }}
               >
                 <Table>
-                  <TableHead sx={{ bgcolor: '#F5EFE6' }}>
+                  <TableHead sx={{ bgcolor: ed.parchment }}>
                     <TableRow>
-                      <TableCell sx={{ fontWeight: 700, color: '#3F2B12' }}>Estudante</TableCell>
-                      <TableCell sx={{ fontWeight: 700, color: '#3F2B12' }}>E-mail</TableCell>
-                      <TableCell sx={{ fontWeight: 700, color: '#3F2B12' }}>Turma</TableCell>
-                      <TableCell align="right" sx={{ fontWeight: 700, color: '#3F2B12' }}>XP / Nível</TableCell>
-                      <TableCell align="right" sx={{ fontWeight: 700, color: '#3F2B12' }}>Fichas Enviadas</TableCell>
-                      <TableCell align="right" sx={{ fontWeight: 700, color: '#3F2B12' }}>Textos Corrigidos</TableCell>
+                      <TableCell sx={{ fontWeight: 700, color: ed.heading }}>Estudante</TableCell>
+                      <TableCell sx={{ fontWeight: 700, color: ed.heading }}>E-mail</TableCell>
+                      <TableCell sx={{ fontWeight: 700, color: ed.heading }}>Turma</TableCell>
+                      <TableCell align="right" sx={{ fontWeight: 700, color: ed.heading }}>XP / Nível</TableCell>
+                      <TableCell align="right" sx={{ fontWeight: 700, color: ed.heading }}>Fichas Enviadas</TableCell>
+                      <TableCell align="right" sx={{ fontWeight: 700, color: ed.heading }}>Textos Corrigidos</TableCell>
                     </TableRow>
                   </TableHead>
                   <TableBody>
@@ -658,7 +660,7 @@ export const PortalProfessor: React.FC = () => {
                       );
                       return (
                         <TableRow key={est.id_user} hover>
-                          <TableCell sx={{ fontWeight: 600, color: '#3F2B12' }}>{est.user_nome}</TableCell>
+                          <TableCell sx={{ fontWeight: 600, color: ed.heading }}>{est.user_nome}</TableCell>
                           <TableCell>{est.user_email}</TableCell>
                           <TableCell>{turma ? turma.turma_nome : 'Sem turma'}</TableCell>
                           <TableCell align="right">
@@ -687,8 +689,8 @@ export const PortalProfessor: React.FC = () => {
                       <Card
                         variant="outlined"
                         sx={{
-                          bgcolor: '#FFFFFF',
-                          borderColor: '#D5BDA7',
+                          bgcolor: ed.card,
+                          borderColor: ed.border,
                           height: '100%',
                           display: 'flex',
                           flexDirection: 'column',
@@ -705,14 +707,14 @@ export const PortalProfessor: React.FC = () => {
                               <Chip
                                 size="small"
                                 label={`Nota: ${rel.nota_estimada}`}
-                                sx={{ bgcolor: '#F5EFE6', color: '#3F2B12', border: '1px solid #D5BDA7', fontWeight: 700 }}
+                                sx={{ bgcolor: ed.parchment, color: ed.heading, border: `1px solid ${ed.border}`, fontWeight: 700 }}
                               />
                             )}
                           </Stack>
                           <Typography
                             variant="subtitle1"
                             fontWeight={700}
-                            sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12', fontSize: '1.1rem' }}
+                            sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading, fontSize: '1.1rem' }}
                           >
                             {rel.tema_titulo}
                           </Typography>
@@ -726,8 +728,8 @@ export const PortalProfessor: React.FC = () => {
                           sx={{
                             px: 2,
                             py: 1.5,
-                            bgcolor: '#F5EFE6',
-                            borderTop: '1px solid #E6DDD0',
+                            bgcolor: ed.parchment,
+                            borderTop: `1px solid ${ed.borderSoft}`,
                           }}
                         >
                           <Button
@@ -747,7 +749,7 @@ export const PortalProfessor: React.FC = () => {
                             size="small"
                             component={RouterLink}
                             to="/login/relatorios"
-                            sx={{ color: '#006978', fontWeight: 600 }}
+                            sx={{ color: ed.tealText, fontWeight: 600 }}
                           >
                             Abrir Relatórios
                           </Button>

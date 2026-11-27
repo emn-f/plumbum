@@ -29,6 +29,7 @@ import { Navbar } from '../shared/components/Navbar';
 import { Rodape } from '../shared/components/Rodape';
 import { AssistenteIA } from '../shared/components/AssistenteIA';
 import { useAuthContext, useFichaPlanejamento } from '../shared/contexts';
+import { useEditorialPalette } from '../shared/themes';
 import { plumbumService } from '../shared/services/api/plumbumService';
 import { Conquista, FichaPlanejamento, FichaStatus, Texto } from '../shared/types/models';
 
@@ -50,6 +51,7 @@ export const PortalEstudante: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuthContext();
   const { loadFicha, resetFicha } = useFichaPlanejamento();
+  const ed = useEditorialPalette();
 
   const [fichas, setFichas] = useState<FichaPlanejamento[]>([]);
   const [textos, setTextos] = useState<Texto[]>([]);
@@ -137,7 +139,7 @@ export const PortalEstudante: React.FC = () => {
   const levelProgress = gamificacao ? gamificacao.xp % 100 : 0;
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#FBF9F5' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: ed.bg }}>
       <Navbar />
 
       <Container maxWidth="lg" sx={{ flex: 1, py: 4 }}>
@@ -147,15 +149,15 @@ export const PortalEstudante: React.FC = () => {
             sx={{
               p: 4,
               textAlign: 'center',
-              bgcolor: '#F5EFE6',
-              borderColor: '#D5BDA7',
+              bgcolor: ed.parchment,
+              borderColor: ed.border,
             }}
           >
             <Typography
               variant="h5"
               fontWeight={700}
               mb={1}
-              sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12' }}
+              sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading }}
             >
               Faça login para acessar seu Portal do Estudante
             </Typography>
@@ -183,9 +185,9 @@ export const PortalEstudante: React.FC = () => {
               sx={{
                 p: { xs: 2.5, md: 3.5 },
                 mb: 3,
-                bgcolor: '#3F2B12',
-                color: '#FBF9F5',
-                border: '1px solid #5A3E1B',
+                bgcolor: ed.espresso,
+                color: ed.espressoText,
+                border: `1px solid ${ed.espressoBorder}`,
                 borderRadius: 3,
               }}
             >
@@ -269,21 +271,21 @@ export const PortalEstudante: React.FC = () => {
                   sx={{
                     p: 2,
                     mt: 2.5,
-                    bgcolor: '#F5EFE6',
-                    borderColor: '#D5BDA7',
-                    color: '#231F1A',
+                    bgcolor: ed.parchment,
+                    borderColor: ed.border,
+                    color: ed.ink,
                     borderRadius: 2,
                   }}
                 >
                   <Grid container spacing={2} alignItems="center">
                     <Grid item xs={12} md={4}>
                       <Stack direction="row" spacing={1.5} alignItems="center">
-                        <EmojiEventsIcon sx={{ fontSize: 34, color: '#D9A404' }} />
+                        <EmojiEventsIcon sx={{ fontSize: 34, color: ed.goldText }} />
                         <Box>
-                          <Typography variant="subtitle1" fontWeight={700} color="#3F2B12">
+                          <Typography variant="subtitle1" fontWeight={700} color={ed.heading}>
                             Nível {gamificacao.nivel} • {gamificacao.xp} XP
                           </Typography>
-                          <Typography variant="caption" color="#5C5248">
+                          <Typography variant="caption" color={ed.muted}>
                             {100 - levelProgress} XP para o próximo nível
                           </Typography>
                         </Box>
@@ -295,8 +297,8 @@ export const PortalEstudante: React.FC = () => {
                           mt: 1,
                           height: 8,
                           borderRadius: 4,
-                          bgcolor: '#E6DDD0',
-                          '& .MuiLinearProgress-bar': { bgcolor: '#0097A7' },
+                          bgcolor: ed.borderSoft,
+                          '& .MuiLinearProgress-bar': { bgcolor: ed.teal },
                         }}
                       />
                     </Grid>
@@ -305,10 +307,10 @@ export const PortalEstudante: React.FC = () => {
                       <Stack direction="row" spacing={1} alignItems="center">
                         <LocalFireDepartmentIcon sx={{ color: '#C62828' }} />
                         <Box>
-                          <Typography variant="subtitle2" fontWeight={700} color="#3F2B12">
+                          <Typography variant="subtitle2" fontWeight={700} color={ed.heading}>
                             {gamificacao.streak_dias} dia(s)
                           </Typography>
-                          <Typography variant="caption" color="#5C5248">
+                          <Typography variant="caption" color={ed.muted}>
                             Sequência ativa
                           </Typography>
                         </Box>
@@ -316,10 +318,10 @@ export const PortalEstudante: React.FC = () => {
                     </Grid>
 
                     <Grid item xs={6} md={3}>
-                      <Typography variant="subtitle2" fontWeight={700} color="#3F2B12">
+                      <Typography variant="subtitle2" fontWeight={700} color={ed.heading}>
                         {unlockedCount} / {totalConquistas} Conquistas
                       </Typography>
-                      <Typography variant="caption" color="#5C5248">
+                      <Typography variant="caption" color={ed.muted}>
                         Desbloqueadas na plataforma
                       </Typography>
                     </Grid>
@@ -331,13 +333,13 @@ export const PortalEstudante: React.FC = () => {
                         component={RouterLink}
                         to="/gamificacao"
                         sx={{
-                          color: '#3F2B12',
-                          borderColor: '#D5BDA7',
-                          bgcolor: '#FFFFFF',
+                          color: ed.heading,
+                          borderColor: ed.border,
+                          bgcolor: ed.card,
                           '&:hover': {
-                            borderColor: '#0097A7',
-                            color: '#006978',
-                            bgcolor: '#FFFFFF',
+                            borderColor: ed.teal,
+                            color: ed.tealText,
+                            bgcolor: ed.card,
                           },
                         }}
                       >
@@ -354,8 +356,8 @@ export const PortalEstudante: React.FC = () => {
               variant="outlined"
               sx={{
                 mb: 3,
-                bgcolor: '#F5EFE6',
-                borderColor: '#D5BDA7',
+                bgcolor: ed.parchment,
+                borderColor: ed.border,
               }}
             >
               <Tabs
@@ -363,10 +365,10 @@ export const PortalEstudante: React.FC = () => {
                 onChange={(_e, val: StatusFilter) => setStatusFilter(val)}
                 variant="scrollable"
                 scrollButtons="auto"
-                TabIndicatorProps={{ sx: { bgcolor: '#0097A7', height: 3 } }}
+                TabIndicatorProps={{ sx: { bgcolor: ed.teal, height: 3 } }}
                 sx={{
-                  '& .MuiTab-root': { color: '#5C5248', fontWeight: 600 },
-                  '& .Mui-selected': { color: '#3F2B12', fontWeight: 700 },
+                  '& .MuiTab-root': { color: ed.muted, fontWeight: 600 },
+                  '& .Mui-selected': { color: ed.heading, fontWeight: 700 },
                 }}
               >
                 <Tab value="todos" label={`Todos (${fichas.length})`} />
@@ -384,7 +386,7 @@ export const PortalEstudante: React.FC = () => {
 
             {loading ? (
               <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
-                <CircularProgress sx={{ color: '#0097A7' }} />
+                <CircularProgress sx={{ color: ed.teal }} />
               </Box>
             ) : filteredFichas.length === 0 ? (
               <Paper
@@ -392,16 +394,16 @@ export const PortalEstudante: React.FC = () => {
                 sx={{
                   p: 4,
                   textAlign: 'center',
-                  bgcolor: '#F5EFE6',
-                  borderColor: '#D5BDA7',
+                  bgcolor: ed.parchment,
+                  borderColor: ed.border,
                 }}
               >
-                <EditNoteIcon sx={{ fontSize: 48, color: '#8C7A68', mb: 1 }} />
+                <EditNoteIcon sx={{ fontSize: 48, color: ed.muted, mb: 1 }} />
                 <Typography
                   variant="h6"
                   fontWeight={700}
                   mb={0.5}
-                  sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12' }}
+                  sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading }}
                 >
                   Nenhuma produção encontrada nesta categoria
                 </Typography>
@@ -440,12 +442,12 @@ export const PortalEstudante: React.FC = () => {
                           height: '100%',
                           display: 'flex',
                           flexDirection: 'column',
-                          bgcolor: '#FFFFFF',
-                          borderColor: '#D5BDA7',
+                          bgcolor: ed.card,
+                          borderColor: ed.border,
                           transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
                           '&:hover': {
-                            borderColor: '#0097A7',
-                            boxShadow: '0 6px 22px rgba(63, 43, 18, 0.08)',
+                            borderColor: ed.teal,
+                            boxShadow: ed.shadowCard,
                           },
                         }}
                       >
@@ -471,7 +473,7 @@ export const PortalEstudante: React.FC = () => {
                             variant="h6"
                             fontWeight={700}
                             gutterBottom
-                            sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12' }}
+                            sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading }}
                           >
                             {titulo}
                           </Typography>
@@ -489,10 +491,10 @@ export const PortalEstudante: React.FC = () => {
                                 WebkitLineClamp: 2,
                                 WebkitBoxOrient: 'vertical',
                                 overflow: 'hidden',
-                                bgcolor: '#F5EFE6',
+                                bgcolor: ed.parchment,
                                 p: 1.25,
                                 borderRadius: 1.5,
-                                border: '1px solid #E6DDD0',
+                                border: `1px solid ${ed.borderSoft}`,
                               }}
                             >
                               Tese: {ficha.fp_tese}
@@ -510,8 +512,8 @@ export const PortalEstudante: React.FC = () => {
                               }
                               sx={{
                                 mt: 1.5,
-                                borderColor: '#0097A7',
-                                color: '#006978',
+                                borderColor: ed.teal,
+                                color: ed.tealText,
                                 fontWeight: 600,
                               }}
                             />
@@ -522,8 +524,8 @@ export const PortalEstudante: React.FC = () => {
                           sx={{
                             px: 2,
                             py: 1.5,
-                            bgcolor: '#F5EFE6',
-                            borderTop: '1px solid #E6DDD0',
+                            bgcolor: ed.parchment,
+                            borderTop: `1px solid ${ed.borderSoft}`,
                             justifyContent: 'space-between',
                           }}
                         >
@@ -533,12 +535,12 @@ export const PortalEstudante: React.FC = () => {
                             startIcon={<PlayArrowIcon />}
                             onClick={() => void handleContinuar(ficha)}
                             sx={{
-                              color: '#3F2B12',
-                              borderColor: '#D5BDA7',
-                              bgcolor: '#FFFFFF',
+                              color: ed.heading,
+                              borderColor: ed.border,
+                              bgcolor: ed.card,
                               '&:hover': {
-                                borderColor: '#3F2B12',
-                                bgcolor: '#FBF9F5',
+                                borderColor: ed.heading,
+                                bgcolor: ed.bg,
                               },
                             }}
                           >

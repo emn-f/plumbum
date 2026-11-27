@@ -31,6 +31,7 @@ import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { Navbar } from '../shared/components/Navbar';
 import { Rodape } from '../shared/components/Rodape';
 import { useAuthContext } from '../shared/contexts';
+import { useEditorialPalette } from '../shared/themes';
 import { UserTipo } from '../shared/types/models';
 import lapisImg from '../shared/components/imgs/lapis-1.jpg';
 
@@ -45,6 +46,7 @@ interface CadastroFormValues {
 export const Cadastro: React.FC = () => {
   const navigate = useNavigate();
   const { register: registerUser } = useAuthContext();
+  const ed = useEditorialPalette();
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
@@ -88,7 +90,7 @@ export const Cadastro: React.FC = () => {
   };
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#FBF9F5' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: ed.bg }}>
       <Navbar />
 
       <Box sx={{ flex: 1, display: 'flex', alignItems: 'stretch' }}>
@@ -166,9 +168,9 @@ export const Cadastro: React.FC = () => {
                 sx={{
                   width: '100%',
                   borderRadius: 3,
-                  bgcolor: '#FFFFFF',
-                  border: '1px solid #D5BDA7',
-                  boxShadow: '0 12px 32px rgba(63, 43, 18, 0.08)',
+                  bgcolor: ed.card,
+                  border: `1px solid ${ed.border}`,
+                  boxShadow: ed.shadowCard,
                 }}
               >
                 <CardContent sx={{ p: { xs: 3, sm: 4 } }}>
@@ -178,13 +180,13 @@ export const Cadastro: React.FC = () => {
                       sx={{
                         fontFamily: '"Newsreader", Georgia, serif',
                         fontWeight: 700,
-                        color: '#3F2B12',
+                        color: ed.heading,
                       }}
                       gutterBottom
                     >
                       Criar Conta no Plumbum
                     </Typography>
-                    <Typography variant="body2" color="#5C5248">
+                    <Typography variant="body2" color={ed.muted}>
                       Cadastre-se gratuitamente como estudante ou professor(a).
                     </Typography>
                   </Box>
@@ -320,7 +322,7 @@ export const Cadastro: React.FC = () => {
                         rules={{ required: 'Selecione um perfil.' }}
                         render={({ field }) => (
                           <FormControl error={Boolean(errors.tipo)}>
-                            <FormLabel sx={{ fontWeight: 600, fontSize: '0.9rem', color: '#3F2B12' }}>
+                            <FormLabel sx={{ fontWeight: 600, fontSize: '0.9rem', color: ed.heading }}>
                               Perfil de acesso
                             </FormLabel>
                             <RadioGroup row {...field}>
@@ -370,14 +372,14 @@ export const Cadastro: React.FC = () => {
                   </Box>
 
                   <Box textAlign="center" mt={3}>
-                    <Typography variant="body2" color="#5C5248">
+                    <Typography variant="body2" color={ed.muted}>
                       Já possui conta?{' '}
                       <Link
                         component={RouterLink}
                         to="/login"
                         fontWeight={700}
                         underline="hover"
-                        color="#3F2B12"
+                        color={ed.heading}
                       >
                         Entrar agora
                       </Link>

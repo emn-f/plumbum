@@ -27,6 +27,7 @@ import {
   useAuthContext,
   useDrawerContext,
 } from '../../contexts';
+import { useEditorialPalette } from '../../themes';
 
 type Props = {
   children?: React.ReactNode;
@@ -44,6 +45,7 @@ export const MenuLateral: React.FC<Props> = ({ children }) => {
   const { isDrawerClose: isDrawerOpen, toggleDrawerClose } = useDrawerContext();
   const { user, isAuthenticated, logout } = useAuthContext();
   const { themeName, toggleTheme } = useAppThemeContext();
+  const ed = useEditorialPalette();
 
   const portalPath = user?.user_tipo === 'P' ? '/login/prof' : '/new';
 
@@ -93,7 +95,7 @@ export const MenuLateral: React.FC<Props> = ({ children }) => {
         onClose={toggleDrawerClose}
         PaperProps={{
           sx: {
-            bgcolor: '#4B442D',
+            bgcolor: themeName === 'dark' ? ed.surface : '#4B442D',
             color: '#FBF9F5',
             width: 280,
             borderLeft: '1px solid rgba(213, 189, 167, 0.25)',
@@ -106,12 +108,12 @@ export const MenuLateral: React.FC<Props> = ({ children }) => {
             height: '100%',
             display: 'flex',
             flexDirection: 'column',
-            bgcolor: '#4B442D',
+            bgcolor: themeName === 'dark' ? ed.surface : '#4B442D',
             color: '#FBF9F5',
           }}
         >
           {/* Header */}
-          <Box sx={{ p: 2.5, bgcolor: '#3F2B12', color: '#FBF9F5' }}>
+          <Box sx={{ p: 2.5, bgcolor: ed.espresso, color: '#FBF9F5' }}>
             <Typography
               variant="h5"
               sx={{

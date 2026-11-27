@@ -24,6 +24,7 @@ import AssessmentIcon from '@mui/icons-material/Assessment';
 import { Navbar } from '../shared/components/Navbar';
 import { Rodape } from '../shared/components/Rodape';
 import { useAuthContext } from '../shared/contexts';
+import { useEditorialPalette } from '../shared/themes';
 import { plumbumService } from '../shared/services/api/plumbumService';
 import { Relatorio } from '../shared/types/models';
 
@@ -31,6 +32,7 @@ type RelatorioFilter = 'todos' | '0' | '1';
 
 export const RelatoriosPage: React.FC = () => {
   const { user } = useAuthContext();
+  const ed = useEditorialPalette();
   const isProfessor = user?.user_tipo === 'P' || user?.user_tipo === 'A';
 
   const [relatorios, setRelatorios] = useState<Relatorio[]>([]);
@@ -69,7 +71,7 @@ export const RelatoriosPage: React.FC = () => {
   }, [filter, relatorios]);
 
   return (
-    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: '#FBF9F5' }}>
+    <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', bgcolor: ed.bg }}>
       <Box sx={{ '@media print': { display: 'none' } }}>
         <Navbar />
       </Box>
@@ -81,9 +83,9 @@ export const RelatoriosPage: React.FC = () => {
           sx={{
             p: { xs: 2.5, md: 3.5 },
             mb: 3,
-            bgcolor: '#3F2B12',
-            color: '#FBF9F5',
-            border: '1px solid #5A3E1B',
+            bgcolor: ed.espresso,
+            color: ed.espressoText,
+            border: `1px solid ${ed.espressoBorder}`,
             borderRadius: 3,
             '@media print': {
               bgcolor: '#FFFFFF',
@@ -166,12 +168,12 @@ export const RelatoriosPage: React.FC = () => {
         {!user ? (
           <Paper
             variant="outlined"
-            sx={{ p: 4, textAlign: 'center', bgcolor: '#F5EFE6', borderColor: '#D5BDA7' }}
+            sx={{ p: 4, textAlign: 'center', bgcolor: ed.parchment, borderColor: ed.border }}
           >
             <Typography
               variant="h6"
               mb={1}
-              sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12', fontWeight: 700 }}
+              sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading, fontWeight: 700 }}
             >
               Faça login para visualizar seus relatórios
             </Typography>
@@ -195,8 +197,8 @@ export const RelatoriosPage: React.FC = () => {
               variant="outlined"
               sx={{
                 mb: 3,
-                bgcolor: '#F5EFE6',
-                borderColor: '#D5BDA7',
+                bgcolor: ed.parchment,
+                borderColor: ed.border,
                 '@media print': { display: 'none' },
               }}
             >
@@ -205,10 +207,10 @@ export const RelatoriosPage: React.FC = () => {
                 onChange={(_e, val: RelatorioFilter) => setFilter(val)}
                 variant="scrollable"
                 scrollButtons="auto"
-                TabIndicatorProps={{ sx: { bgcolor: '#0097A7', height: 3 } }}
+                TabIndicatorProps={{ sx: { bgcolor: ed.teal, height: 3 } }}
                 sx={{
-                  '& .MuiTab-root': { color: '#5C5248', fontWeight: 600 },
-                  '& .Mui-selected': { color: '#3F2B12', fontWeight: 700 },
+                  '& .MuiTab-root': { color: ed.muted, fontWeight: 600 },
+                  '& .Mui-selected': { color: ed.heading, fontWeight: 700 },
                 }}
               >
                 <Tab value="todos" label={`Todos (${relatorios.length})`} />
@@ -225,18 +227,18 @@ export const RelatoriosPage: React.FC = () => {
 
             {loading ? (
               <Box sx={{ display: 'flex', justifyContent: 'center', py: 6 }}>
-                <CircularProgress sx={{ color: '#0097A7' }} />
+                <CircularProgress sx={{ color: ed.teal }} />
               </Box>
             ) : filteredRelatorios.length === 0 ? (
               <Paper
                 variant="outlined"
-                sx={{ p: 4, textAlign: 'center', bgcolor: '#F5EFE6', borderColor: '#D5BDA7' }}
+                sx={{ p: 4, textAlign: 'center', bgcolor: ed.parchment, borderColor: ed.border }}
               >
-                <AssessmentIcon sx={{ fontSize: 48, color: '#8C7A68', mb: 1 }} />
+                <AssessmentIcon sx={{ fontSize: 48, color: ed.muted, mb: 1 }} />
                 <Typography
                   variant="h6"
                   fontWeight={700}
-                  sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12' }}
+                  sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading }}
                 >
                   Nenhum relatório disponível
                 </Typography>
@@ -256,8 +258,8 @@ export const RelatoriosPage: React.FC = () => {
                           height: '100%',
                           display: 'flex',
                           flexDirection: 'column',
-                          bgcolor: '#FFFFFF',
-                          borderColor: '#D5BDA7',
+                          bgcolor: ed.card,
+                          borderColor: ed.border,
                         }}
                       >
                         <CardContent sx={{ flex: 1 }}>
@@ -276,9 +278,9 @@ export const RelatoriosPage: React.FC = () => {
                                 size="small"
                                 label={`Nota estimada: ${rel.nota_estimada}`}
                                 sx={{
-                                  bgcolor: '#F5EFE6',
-                                  color: '#3F2B12',
-                                  border: '1px solid #D5BDA7',
+                                  bgcolor: ed.parchment,
+                                  color: ed.heading,
+                                  border: `1px solid ${ed.border}`,
                                   fontWeight: 700,
                                 }}
                               />
@@ -289,7 +291,7 @@ export const RelatoriosPage: React.FC = () => {
                             variant="h6"
                             fontWeight={700}
                             gutterBottom
-                            sx={{ fontFamily: '"Newsreader", Georgia, serif', color: '#3F2B12' }}
+                            sx={{ fontFamily: '"Newsreader", Georgia, serif', color: ed.heading }}
                           >
                             {rel.tema_titulo}
                           </Typography>
@@ -305,14 +307,14 @@ export const RelatoriosPage: React.FC = () => {
 
                           <Paper
                             variant="outlined"
-                            sx={{ p: 1.5, bgcolor: '#F5EFE6', borderColor: '#D5BDA7', mb: 2 }}
+                            sx={{ p: 1.5, bgcolor: ed.parchment, borderColor: ed.border, mb: 2 }}
                           >
                             <Typography
                               variant="caption"
                               fontWeight={700}
                               display="block"
                               mb={0.5}
-                              sx={{ color: '#3F2B12' }}
+                              sx={{ color: ed.heading }}
                             >
                               OBSERVAÇÕES DO PROFESSOR
                             </Typography>
@@ -321,7 +323,7 @@ export const RelatoriosPage: React.FC = () => {
 
                           {catEntries.length > 0 && (
                             <>
-                              <Divider sx={{ mb: 1.5, borderColor: '#E6DDD0' }} />
+                              <Divider sx={{ mb: 1.5, borderColor: ed.borderSoft }} />
                               <Typography variant="caption" color="text.secondary" fontWeight={700} display="block" mb={1}>
                                 APONTAMENTOS POR CATEGORIA
                               </Typography>
@@ -332,7 +334,7 @@ export const RelatoriosPage: React.FC = () => {
                                     size="small"
                                     variant="outlined"
                                     label={`${cat}: ${count}`}
-                                    sx={{ borderColor: '#D5BDA7', bgcolor: '#FBF9F5' }}
+                                    sx={{ borderColor: ed.border, bgcolor: ed.bg }}
                                   />
                                 ))}
                               </Stack>
@@ -344,8 +346,8 @@ export const RelatoriosPage: React.FC = () => {
                           sx={{
                             px: 2,
                             py: 1.5,
-                            bgcolor: '#F5EFE6',
-                            borderTop: '1px solid #E6DDD0',
+                            bgcolor: ed.parchment,
+                            borderTop: `1px solid ${ed.borderSoft}`,
                             '@media print': { display: 'none' },
                           }}
                         >

@@ -10,6 +10,7 @@ import {
   Paper,
   Stack,
   Typography,
+  useTheme,
 } from '@mui/material';
 import PeopleIcon from '@mui/icons-material/People';
 import AssignmentIcon from '@mui/icons-material/Assignment';
@@ -37,6 +38,7 @@ export interface AnalyticsDashboardProps {
 const BAR_COLORS = ['#1976d2', '#2e7d32', '#ed6c02', '#9c27b0', '#0288d1', '#d32f2f'];
 
 export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ profId }) => {
+  const theme = useTheme();
   const [data, setData] = useState<AnalyticsData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -283,7 +285,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ profId }
                           y1={y}
                           x2={chartWidth - padX}
                           y2={y}
-                          stroke="#e0e0e0"
+                          stroke={theme.palette.divider}
                           strokeDasharray="4 4"
                         />
                         <text
@@ -291,7 +293,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ profId }
                           y={y + 4}
                           textAnchor="end"
                           fontSize="11"
-                          fill="#666"
+                          fill={theme.palette.text.secondary}
                         >
                           {val}
                         </text>
@@ -327,7 +329,7 @@ export const AnalyticsDashboard: React.FC<AnalyticsDashboardProps> = ({ profId }
                           y={chartHeight - 4}
                           textAnchor="middle"
                           fontSize="11"
-                          fill="#555"
+                          fill={theme.palette.text.secondary}
                         >
                           {item.periodo}
                         </text>
