@@ -23,9 +23,22 @@ test.describe('Suite A — Institucional & Navegação', () => {
     // Theme toggle
     const themeButton = page.getByRole('button', { name: 'Alternar tema' });
     await expect(themeButton).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await themeButton.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect
+      .poll(() =>
+        page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+      )
+      .toBe('rgb(27, 22, 16)');
     // Toggle back to light
     await themeButton.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+    await expect
+      .poll(() =>
+        page.evaluate(() => getComputedStyle(document.body).backgroundColor)
+      )
+      .toBe('rgb(251, 249, 245)');
 
     // Fallback * -> /home
     await page.goto('/rota-inexistente-para-teste');
